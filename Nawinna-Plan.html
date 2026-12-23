@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Nawinna Medicare • Website plan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#103447;font:17px/1.55 system-ui,sans-serif}main,header{max-width:1120px;margin:auto;padding:22px 5%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #cbdad5}b,small{font-weight:700}small{letter-spacing:.1em;font-size:12px;color:#00665d}h1,h2,h3,p{margin:0 0 16px}h1{font:normal clamp(38px,6vw,66px)/1.04 Georgia;letter-spacing:-.04em;margin:16px 0}h2{font-size:26px;line-height:1.2}button{color:inherit;font:inherit;font-weight:600;cursor:pointer;background:white;border:1px solid #cadad5;padding:11px 15px;border-radius:12px;min-height:48px}button:hover,button[aria-pressed=true]{background:#00665d;color:white}button:focus-visible{outline:3px solid #ba721b;outline-offset:3px}nav{justify-content:flex-start;margin:22px 0 32px}.grid{display:grid;grid-template-columns:1fr minmax(320px,400px);gap:6%;align-items:start}article{padding:20px 0;border-top:1px solid #cadad5}article p{margin:6px 0}aside{background:white;border:6px solid #103447;border-radius:28px;overflow:hidden;box-shadow:0 20px 40px #12383115;font-size:18px}aside section{padding:20px}.danger{background:#a51c30;color:white;padding:12px;text-align:center;font-weight:bold}.label{text-align:center;font-size:13px;padding:7px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0}.actions button{padding:14px 6px;background:#e7f5f2;color:#00665d}.actions button:hover{background:#00665d;color:white}.note{background:#e0eee9;border-radius:16px;padding:18px;margin:16px 0}#result{font-size:16px}a{color:#00665d}footer{margin:36px 0;font-size:15px}code{overflow-wrap:anywhere} @media(max-width:760px){.grid{grid-template-columns:1fr;gap:24px}aside{grid-row:1}nav button{font-size:15px;padding:9px}aside section{padding:14px}.actions{font-size:16px}nav{margin-bottom:20px}}@media print{aside{box-shadow:none}nav{display:none}}
+</style>
+<header><b>Nawinna Medicare Hospitals</b><small>PRIVATE CONCEPT &nbsp; / &nbsp; MAHARAGAMA</small></header>
+<main><h1>Plan the patient’s first visit.</h1><p>Website proposal &nbsp; · &nbsp; 11 page types &nbsp; · &nbsp; English, Sinhala and Tamil</p>
+<nav aria-label="Plan views"><button aria-pressed="true">Mobile concept</button><button aria-pressed="false">Agent workflow</button><button aria-pressed="false">Release checks</button></nav>
+<div class="grid"><div id="panel" aria-live="polite"></div>
+<aside><div class="label">Demo, not the official website</div><div class="danger">Emergency call · Demo disabled</div><section>
+<div class="row"><b>Nawinna Medicare</b><small>EN / සිංහල / தமிழ்</small></div><br><h2>How can we help?</h2>
+<div class="actions"><button>Channel a doctor</button><button>Health packages</button><button>Call hospital</button><button>Directions</button></div>
+<div id="result" class="note" role="status">Select an action to preview the next step. No calls or requests will be made.</div>
+<b>Outpatient care &amp; laboratory</b><p>Hours awaiting confirmation</p><hr><b>Specialist clinics</b><p>Browse by specialty or day</p></section></aside></div>
+<footer>Design references &nbsp; <a href="https://nawinna.com/">Nawinna</a> · <a href="https://asirihealth.com/">Asiri</a> · <a href="https://www.lankahospitals.com/">Lanka Hospitals</a> · <a href="https://www.durdans.com/international-patient-care/insurance-covers/">Durdans</a><br>Planning illustration only. Language labels show proposed placement. No patient information is collected.</footer></main>
+<script>
+const views=[
+['Start with four actions','Try the buttons in the phone concept. Keep urgent contact visible as visitors scroll.',[
+['Find care','Home → Find a Doctor → Appointment Request. Search by name, specialty or day. Show the chosen doctor before requesting a date.'],
+['Compare costs','Health Packages → Request. Show inclusions, exclusions, price in LKR and validity together.'],
+['Plan a visit','Services, Specialist Clinics and Visitor Information cover hours, rooms, meals and insurance. Contact puts the address before the map.'],
+['Build trust','About, FAQ and Privacy explain hospital information and what happens to a request.']]],
+['Seven agents, five phases','The lead issues one ticket at a time during implementation. A human reviews each phase.',[
+['01   Lead + facts','Check hospital evidence, record conflicts and agree on the routes.'],
+['02   Designer → language → builder','Review mobile layouts and translated labels, then build the homepage.'],
+['03   Builder','Implement directory, mock requests, package comparison and remaining pages. Run the production build.'],
+['04   Tester + reviewer + facts + language','Check one frozen revision independently. Builder fixes defects. The original checker retests.'],
+['05   Builder → lead','Deliver setup instructions, reports and open decisions. Keep the demo private.']]],
+['Before a public launch','All checks below are pending. An approved plan alone cannot authorize launch.',[
+['Hospital confirmation','Confirm emergency routing, switchboard, map entrance, hours, clinical roster, prices and insurance terms.'],
+['Language and accessibility','Native review in Sinhala and Tamil. Check keyboard, screen reader, 200% zoom, 360px layout and WCAG 2.2 AA.'],
+['Patient journeys','Measure the three-tap target. Test spelling errors, empty lists, expired prices, invalid dates and JS disabled.'],
+['Privacy and payments','Verify recipient, privacy terms and gateway ownership. No payment fields or live submissions in the demo.'],
+['Technical evidence','Require a clean build, no console errors and mobile Lighthouse scores of 90+ performance and 95+ accessibility.']]]];
+const buttons=document.querySelectorAll('nav button');
+function show(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));let [title,desc,rows]=views[i];document.querySelector('#panel').innerHTML='<h2>'+title+'</h2><p>'+desc+'</p>'+rows.map(([a,b])=>'<article><b>'+a+'</b><p>'+b+'</p></article>').join('')}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+document.querySelectorAll('.actions button').forEach((b,i)=>b.onclick=()=>{document.querySelector('#result').textContent=['Search by name, specialty or weekday. The hospital must supply the current roster before sessions can appear.','Compare two packages and request a date. Prices and inclusions are awaiting approval.','The main number and emergency routing need confirmation. Calling is disabled here.','Draft address — No. 416, Nawinna, Maharagama. Confirm the entrance before enabling map directions.'][i]})
+</script></html>
