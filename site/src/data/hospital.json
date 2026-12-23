@@ -1,6 +1,6 @@
 {
   "name": {
-    "value": "Nawinna Medicare Hospitals",
+    "value": "Dr Mikes Hospital",
     "status": "draft",
     "evidenceRef": "FACT-01",
     "verifiedAt": null,
@@ -10,20 +10,6 @@
     "value": "No. 416, Nawinna, Maharagama, Sri Lanka",
     "status": "draft",
     "evidenceRef": "FACT-01",
-    "verifiedAt": null,
-    "reviewBy": "before-launch"
-  },
-  "mainPhone": {
-    "value": "+94 11 436 7636",
-    "status": "disputed",
-    "evidenceRef": "FACT-03",
-    "verifiedAt": null,
-    "reviewBy": "before-launch"
-  },
-  "emergencyPhone": {
-    "value": "+94 11 436 7636",
-    "status": "disputed",
-    "evidenceRef": "FACT-04",
     "verifiedAt": null,
     "reviewBy": "before-launch"
   },

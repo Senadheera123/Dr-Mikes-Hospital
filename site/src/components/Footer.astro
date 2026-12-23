@@ -8,52 +8,41 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const footerLinks: Array<{ slug: string; labelKey: string }> = [
+const quickLinks: Array<{ slug: string; labelKey: string }> = [
   { slug: '', labelKey: 'nav.home' },
   { slug: 'doctors', labelKey: 'nav.doctors' },
   { slug: 'appointment', labelKey: 'nav.appointment' },
-  { slug: 'packages', labelKey: 'nav.packages' },
-  { slug: 'services', labelKey: 'nav.services' },
-  { slug: 'clinics', labelKey: 'nav.clinics' },
   { slug: 'visit', labelKey: 'nav.visit' },
   { slug: 'about', labelKey: 'nav.about' },
   { slug: 'faq', labelKey: 'nav.faq' },
-  { slug: 'contact', labelKey: 'nav.contact' },
   { slug: 'privacy', labelKey: 'nav.privacy' },
 ];
+
+const emailVerified = hospital.email.status === 'verified' && !hospital.email.value.includes('[PLACEHOLDER]');
 ---
 
-<footer class="mt-12 border-t border-[#5e7a76] bg-[#f4f7f6] text-[#103447]">
-  <div class="site-container py-8">
-    <div class="grid gap-8 min-[800px]:grid-cols-2">
-      <div class="space-y-3">
-        <p class="m-0 text-lg font-bold">{t(lang, 'site.name')}</p>
-        <p class="m-0 text-[1rem] text-[#355261]">
-          <strong>{t(lang, 'home.addressLabel')}:</strong> {hospital.address.value}
-          <span class="ml-1 inline-block rounded bg-[#fff6e8] px-2 py-0.5 text-[0.875rem] font-semibold text-[#7a3e00]">
+<footer class="site-footer mt-14 bg-[#103447] text-white">
+  <div class="site-container pb-28 pt-12">
+    <div class="grid gap-10 min-[800px]:grid-cols-4">
+      <section aria-labelledby="footer-address" class="space-y-3">
+        <h2 id="footer-address" class="footer-heading">{t(lang, 'footer.addressHeading')}</h2>
+        <p class="m-0 leading-relaxed text-[#e7f5f2]">{hospital.address.value}</p>
+        <p class="m-0">
+          <span class="inline-block rounded bg-[#fff6e8] px-2 py-0.5 text-[0.875rem] font-semibold text-[#7a3e00]">
             {t(lang, 'status.draftTag')}
           </span>
         </p>
-        <p class="m-0 text-[1rem] text-[#355261]">
-          <strong>{t(lang, 'home.phoneLabel')}:</strong> {hospital.mainPhone.value}
-          <span class="ml-1 inline-block rounded bg-[#fff6e8] px-2 py-0.5 text-[0.875rem] font-semibold text-[#7a3e00]">
-            {t(lang, 'status.unavailableAction')}
-          </span>
-        </p>
-        <p class="m-0 text-[0.9375rem] text-[#355261]">
-          {t(lang, 'footer.demoDisclaimer')}
-        </p>
-      </div>
+      </section>
 
-      <nav aria-label={t(lang, 'a11y.footerNav')}>
-        <p class="m-0 mb-3 text-[1rem] font-bold">{t(lang, 'footer.quickLinksHeading')}</p>
-        <ul class="m-0 flex flex-wrap gap-2 p-0 list-none">
+      <nav aria-labelledby="footer-links" class="space-y-3">
+        <h2 id="footer-links" class="footer-heading">{t(lang, 'footer.quickLinksHeading')}</h2>
+        <ul class="m-0 grid gap-0.5 p-0 list-none">
           {
-            footerLinks.map((item) => (
+            quickLinks.map((item) => (
               <li>
                 <a
                   href={localePath(lang, item.slug)}
-                  class="touch-target inline-flex items-center rounded-lg border border-[#5e7a76] bg-white px-3 py-2 text-[0.9375rem] font-semibold text-[#103447] underline-offset-2 hover:bg-[#e7f5f2]"
+                  class="touch-target inline-flex items-center text-[1rem] font-semibold text-white underline underline-offset-4 hover:text-[#e7f5f2]"
                 >
                   {t(lang, item.labelKey)}
                 </a>
@@ -62,6 +51,35 @@ const footerLinks: Array<{ slug: string; labelKey: string }> = [
           }
         </ul>
       </nav>
+
+      <section aria-labelledby="footer-email" class="space-y-3">
+        <h2 id="footer-email" class="footer-heading">{t(lang, 'footer.emailHeading')}</h2>
+        {
+          emailVerified ? (
+            <p class="m-0">
+              <a
+                href={`mailto:${hospital.email.value}`}
+                class="touch-target inline-flex items-center font-semibold text-white underline underline-offset-4"
+              >
+                {hospital.email.value}
+              </a>
+            </p>
+          ) : (
+            <p class="m-0 leading-relaxed text-[#e7f5f2]">{t(lang, 'contact.emailPlaceholder')}</p>
+          )
+        }
+      </section>
+
+      <section aria-labelledby="footer-social" class="space-y-3">
+        <h2 id="footer-social" class="footer-heading">{t(lang, 'footer.socialHeading')}</h2>
+        <p class="m-0 leading-relaxed text-[#e7f5f2]">{t(lang, 'footer.socialPlaceholder')}</p>
+      </section>
+    </div>
+
+    <div class="mt-10 border-t border-white/25 pt-6">
+      <p class="m-0 text-[0.9375rem] leading-relaxed text-[#e7f5f2]">
+        {t(lang, 'footer.demoDisclaimer')}
+      </p>
     </div>
   </div>
 </footer>

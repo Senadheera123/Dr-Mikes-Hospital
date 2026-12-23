@@ -23,8 +23,6 @@ export type VerifiedField = z.infer<typeof VerifiedFieldSchema>;
 export const HospitalSchema = z.object({
   name: VerifiedFieldSchema,
   address: VerifiedFieldSchema,
-  mainPhone: VerifiedFieldSchema,
-  emergencyPhone: VerifiedFieldSchema,
   pin: VerifiedFieldSchema,
   email: VerifiedFieldSchema,
   gateway: VerifiedFieldSchema,

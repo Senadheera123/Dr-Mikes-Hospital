@@ -24,6 +24,7 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     scroll-padding-top: calc(6.25rem + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: 5.5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -245,6 +246,85 @@
   border: 1px solid var(--color-border-control);
   border-radius: 0.875rem;
   padding: 1.25rem;
+}
+
+/* Numbered section list: "1. Home  2. Find a Doctor ..." */
+.numbered-nav {
+  counter-reset: nav-step;
+}
+
+.numbered-nav > li {
+  counter-increment: nav-step;
+}
+
+.numbered-nav > li > a::before {
+  content: counter(nav-step) ". ";
+  margin-inline-end: 0.35em;
+  font-weight: 700;
+}
+
+/* Footer: light focus ring on dark ink background */
+.site-footer :where(a:any-link):focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.footer-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Chat icon (bottom-right) and its non-modal panel */
+.chat-fab {
+  position: fixed;
+  z-index: 30;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
+  inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 3px solid #ffffff;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(16, 52, 71, 0.35);
+  cursor: pointer;
+}
+
+.chat-fab:hover {
+  background-color: var(--color-primary-strong);
+}
+
+#chat-panel:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+#chat-panel:is(:popover-open, .\:popover-open) {
+  display: block;
+  position: fixed;
+  inset: auto max(1rem, env(safe-area-inset-right, 0px)) 5.75rem auto;
+  width: min(22rem, calc(100dvw - 2rem));
+  max-height: calc(100dvh - 7.5rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 20px 44px rgba(16, 52, 71, 0.28);
+}
+
+@media print {
+  .chat-fab {
+    display: none;
+  }
 }
 
 /* Mobile declarative popover menu positioning */

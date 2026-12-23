@@ -1,5 +1,4 @@
 ---
-import { hospital } from '../lib/data';
 import { t, type Locale } from '../lib/i18n';
 
 interface Props {
@@ -7,35 +6,15 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const emergency = hospital.emergencyPhone;
-const isVerified = emergency.status === 'verified';
-const telHref = `tel:${emergency.value.replace(/[\s-]+/g, '')}`;
 ---
 
 <div
   data-emergency-strip
-  class="sticky top-0 z-40 border-b border-[#6e101e] bg-[#a51c30] text-white shadow-sm"
+  class="sticky top-0 z-40 border-b border-[#6e101e] bg-[#a51c30] text-white"
 >
-  <div class="site-container flex flex-wrap items-center justify-between gap-3 py-2.5">
-    {
-      isVerified ? (
-        <a
-          href={telHref}
-          class="touch-target inline-flex items-center gap-2 rounded-lg border-2 border-white bg-white px-4 py-2 font-bold text-[#a51c30] underline-offset-2 hover:bg-[#fff6e8]"
-        >
-          <span>{emergency.value}</span>
-        </a>
-      ) : (
-        <span
-          class="inline-flex min-h-[40px] items-center rounded-lg border border-white/80 bg-[#7e1323] px-3 py-1.5 text-[0.9375rem] font-bold text-white"
-          role="status"
-        >
-          {t(lang, 'emergency.label')}
-        </span>
-      )
-    }
-    <p class="m-0 text-[0.9375rem] leading-snug text-white">
-      {t(lang, 'emergency.phoneNote')}
-    </p>
-  </div>
+  <p class="site-container m-0 py-2 text-[0.9375rem] leading-snug">
+    <strong class="font-bold">{t(lang, 'emergency.label')}</strong>
+    <span aria-hidden="true"> · </span>
+    <span>{t(lang, 'emergency.phoneNote')}</span>
+  </p>
 </div>
