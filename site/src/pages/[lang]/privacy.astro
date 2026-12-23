@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+
+<BaseLayout lang={lang} title={t(lang, 'privacy.pageTitle')} currentSlug="privacy">
+  <div class="max-w-3xl space-y-8">
+    <div class="space-y-3">
+      <h1 id="page-title" tabindex="-1">{t(lang, 'privacy.heading')}</h1>
+      <p class="text-[#355261]">{t(lang, 'privacy.lead')}</p>
+    </div>
+
+    <section class="card-clinical space-y-3 border-2 border-[#00665d] bg-[#e7f5f2] p-6">
+      <h2 class="text-[1.375rem]">{t(lang, 'privacy.demoGuaranteeHeading')}</h2>
+      <p class="leading-relaxed text-[#103447]">{t(lang, 'privacy.demoGuaranteeBody')}</p>
+    </section>
+
+    <section class="card-clinical space-y-3 p-6">
+      <h2 class="text-[1.375rem]">{t(lang, 'privacy.minimizationHeading')}</h2>
+      <p class="leading-relaxed text-[#355261]">{t(lang, 'privacy.minimizationBody')}</p>
+    </section>
+
+    <section class="notice-amber space-y-3 p-6">
+      <h2 class="text-[1.25rem] text-[#7a3e00]">{t(lang, 'privacy.productionHeading')}</h2>
+      <p class="leading-relaxed">{t(lang, 'privacy.productionBody')}</p>
+    </section>
+  </div>
+</BaseLayout>

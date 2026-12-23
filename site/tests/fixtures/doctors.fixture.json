@@ -1,0 +1,75 @@
+[
+  {
+    "id": "fixture-cardio-a",
+    "approvedDisplayName": "Dr. Synthetic Fixture Perera [SYNTHETIC TEST ONLY]",
+    "specialtyId": "cardiology",
+    "aliases": ["perera", "cardio fixture"],
+    "sessions": [
+      {
+        "weekday": "monday",
+        "startLocal": "16:30",
+        "endLocal": "18:30",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": "2027-12-31",
+        "exceptions": ["2026-12-28"]
+      },
+      {
+        "weekday": "thursday",
+        "startLocal": "17:00",
+        "endLocal": "19:00",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": "2027-12-31",
+        "exceptions": []
+      }
+    ],
+    "status": "verified",
+    "evidenceRef": "SYNTHETIC-FIXTURE-ONLY",
+    "reviewBy": "2027-12-31"
+  },
+  {
+    "id": "fixture-paeds-b",
+    "approvedDisplayName": "Dr. Synthetic Fixture Selvam [SYNTHETIC TEST ONLY]",
+    "specialtyId": "paediatrics",
+    "aliases": ["selvam", "child fixture"],
+    "sessions": [
+      {
+        "weekday": "wednesday",
+        "startLocal": "15:00",
+        "endLocal": "17:00",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": "2027-12-31",
+        "exceptions": []
+      },
+      {
+        "weekday": "saturday",
+        "startLocal": "09:00",
+        "endLocal": "11:30",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": "2027-12-31",
+        "exceptions": []
+      }
+    ],
+    "status": "verified",
+    "evidenceRef": "SYNTHETIC-FIXTURE-ONLY",
+    "reviewBy": "2027-12-31"
+  },
+  {
+    "id": "fixture-expired-c",
+    "approvedDisplayName": "Dr. Synthetic Expired Roster [SYNTHETIC TEST ONLY]",
+    "specialtyId": "medicine",
+    "aliases": ["expired"],
+    "sessions": [
+      {
+        "weekday": "tuesday",
+        "startLocal": "10:00",
+        "endLocal": "12:00",
+        "effectiveFrom": "2025-01-01",
+        "effectiveTo": "2025-12-31",
+        "exceptions": []
+      }
+    ],
+    "status": "verified",
+    "evidenceRef": "SYNTHETIC-FIXTURE-ONLY",
+    "reviewBy": "2025-12-31"
+  }
+]

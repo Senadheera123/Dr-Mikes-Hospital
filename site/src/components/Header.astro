@@ -20,23 +20,23 @@ const navItems: Array<{ slug: string; labelKey: string }> = [
 ---
 
 <header class="border-b border-[#c5d6d2] bg-white">
-  <div class="site-container py-3.5">
-    <div class="flex flex-wrap items-center justify-between gap-3">
+  <div class="site-container py-4">
+    <div class="flex items-center justify-between gap-3">
       <a
         href={localePath(lang, '')}
-        class="touch-target inline-flex flex-col justify-center text-left text-[#103447] no-underline hover:underline"
+        class="touch-target inline-flex min-w-0 flex-col justify-center text-left text-[#103447] no-underline hover:underline"
       >
-        <span class="text-lg font-bold leading-tight min-[800px]:text-xl">
+        <span class="text-[1.125rem] font-bold leading-snug min-[800px]:text-[1.3125rem]">
           {t(lang, 'site.name')}
         </span>
-        <span class="text-[0.875rem] font-semibold text-[#004d46] min-[800px]:text-[0.9375rem]">
+        <span class="mt-0.5 text-[0.875rem] font-semibold text-[#004d46] min-[800px]:text-[0.9375rem]">
           {t(lang, 'site.locationTag')}
         </span>
       </a>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <nav aria-label={t(lang, 'a11y.languageNav')}>
-          <ul class="flex flex-wrap items-center gap-1.5 list-none">
+      <div class="flex shrink-0 items-center gap-3">
+        <nav aria-label={t(lang, 'a11y.languageNav')} class="hidden min-[800px]:block">
+          <ul class="flex items-center gap-2 list-none">
             {
               LOCALES.map((targetLocale) => {
                 const isActive = targetLocale === lang;
@@ -48,7 +48,7 @@ const navItems: Array<{ slug: string; labelKey: string }> = [
                       lang={targetLocale}
                       aria-current={isActive ? 'true' : undefined}
                       class:list={[
-                        'touch-target inline-flex items-center justify-center rounded-lg px-3 py-2 text-[0.9375rem] no-underline',
+                        'touch-target inline-flex items-center justify-center rounded-xl px-4 py-2 text-[0.9375rem] no-underline',
                         isActive
                           ? 'border-2 border-[#103447] bg-[#103447] font-bold text-white underline underline-offset-4'
                           : 'border border-[#5e7a76] bg-[#f4f7f6] font-semibold text-[#103447] hover:bg-[#e7f5f2]',
@@ -69,7 +69,7 @@ const navItems: Array<{ slug: string; labelKey: string }> = [
             popovertarget="mobile-site-nav"
             popovertargetaction="toggle"
             aria-controls="mobile-site-nav"
-            class="touch-target inline-flex items-center gap-2 rounded-lg border-2 border-[#00665d] bg-[#e7f5f2] px-3.5 py-2 text-[0.9375rem] font-bold text-[#004d46] hover:bg-[#00665d] hover:text-white"
+            class="touch-target inline-flex items-center gap-2 rounded-xl border-2 border-[#00665d] bg-[#e7f5f2] px-3.5 py-2 text-[0.9375rem] font-bold text-[#004d46] hover:bg-[#00665d] hover:text-white"
           >
             <svg
               aria-hidden="true"
@@ -86,38 +86,86 @@ const navItems: Array<{ slug: string; labelKey: string }> = [
             <span>{t(lang, 'nav.menuButton')}</span>
           </button>
 
-          <ul id="mobile-site-nav" popover="auto" class="list-none">
-            {
-              navItems.map((item) => {
-                const isCurrent = item.slug === currentSlug;
-                return (
-                  <li>
-                    <a
-                      href={localePath(lang, item.slug)}
-                      aria-current={isCurrent ? 'page' : undefined}
-                      class:list={[
-                        'touch-target flex w-full items-center rounded-lg px-3.5 py-2.5 text-[1rem] no-underline',
-                        isCurrent
-                          ? 'border-2 border-[#00665d] bg-[#e7f5f2] font-bold text-[#004d46] underline decoration-2 underline-offset-4'
-                          : 'border border-[#c5d6d2] bg-white font-semibold text-[#103447] hover:bg-[#f4f7f6]',
-                      ]}
-                    >
-                      {t(lang, item.labelKey)}
-                    </a>
-                  </li>
-                );
-              })
-            }
-          </ul>
+          <div id="mobile-site-nav" popover="auto">
+            <div class="mb-3 flex items-center justify-between gap-2 border-b border-[#c5d6d2] pb-3">
+              <strong class="text-[1.0625rem] font-bold text-[#103447]">
+                {t(lang, 'footer.quickLinksHeading')}
+              </strong>
+              <button
+                type="button"
+                popovertarget="mobile-site-nav"
+                popovertargetaction="hide"
+                class="touch-target inline-flex items-center gap-1.5 rounded-lg border border-[#5e7a76] bg-[#f4f7f6] px-3 py-1.5 text-[0.9375rem] font-bold text-[#103447] hover:bg-[#e7f5f2]"
+              >
+                <span aria-hidden="true">✕</span>
+                <span>{t(lang, 'nav.closeMenu')}</span>
+              </button>
+            </div>
+
+            <ul class="grid gap-2 list-none">
+              {
+                navItems.map((item) => {
+                  const isCurrent = item.slug === currentSlug;
+                  return (
+                    <li>
+                      <a
+                        href={localePath(lang, item.slug)}
+                        aria-current={isCurrent ? 'page' : undefined}
+                        class:list={[
+                          'touch-target flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-[1rem] no-underline',
+                          isCurrent
+                            ? 'border-2 border-[#00665d] bg-[#e7f5f2] font-bold text-[#004d46] underline decoration-2 underline-offset-4'
+                            : 'border border-[#c5d6d2] bg-white font-semibold text-[#103447] hover:bg-[#f4f7f6]',
+                        ]}
+                      >
+                        <span>{t(lang, item.labelKey)}</span>
+                        <span aria-hidden="true" class="text-[1.125rem] font-bold">→</span>
+                      </a>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </div>
         </nav>
       </div>
     </div>
 
+    <!-- Clean, symmetrical 3-column language bar on mobile -->
+    <nav aria-label={t(lang, 'a11y.languageNav')} class="mt-3.5 min-[800px]:hidden">
+      <ul class="grid grid-cols-3 gap-2 list-none">
+        {
+          LOCALES.map((targetLocale) => {
+            const isActive = targetLocale === lang;
+            const meta = LOCALE_META[targetLocale];
+            return (
+              <li>
+                <a
+                  href={localePath(targetLocale, currentSlug)}
+                  lang={targetLocale}
+                  aria-current={isActive ? 'true' : undefined}
+                  class:list={[
+                    'touch-target flex w-full items-center justify-center rounded-xl px-2 py-2 text-center text-[0.9375rem] no-underline',
+                    isActive
+                      ? 'border-2 border-[#103447] bg-[#103447] font-bold text-white underline underline-offset-4'
+                      : 'border border-[#5e7a76] bg-[#f4f7f6] font-semibold text-[#103447] hover:bg-[#e7f5f2]',
+                  ]}
+                >
+                  {meta.nativeLabel}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <!-- Expanded inline navigation at >= 800px -->
     <nav
       aria-label={t(lang, 'a11y.primaryNav')}
-      class="mt-3 hidden border-t border-[#c5d6d2] pt-3 min-[800px]:block"
+      class="mt-4 hidden border-t border-[#c5d6d2] pt-3.5 min-[800px]:block"
     >
-      <ul class="flex flex-wrap items-center gap-2 list-none">
+      <ul class="flex flex-wrap items-center gap-2.5 list-none">
         {
           navItems.map((item) => {
             const isCurrent = item.slug === currentSlug;
@@ -127,7 +175,7 @@ const navItems: Array<{ slug: string; labelKey: string }> = [
                   href={localePath(lang, item.slug)}
                   aria-current={isCurrent ? 'page' : undefined}
                   class:list={[
-                    'touch-target inline-flex items-center rounded-lg px-3 py-2 text-[1rem] no-underline',
+                    'touch-target inline-flex items-center rounded-xl px-3.5 py-2 text-[1rem] no-underline',
                     isCurrent
                       ? 'border-2 border-[#00665d] bg-[#e7f5f2] font-bold text-[#004d46] underline decoration-2 underline-offset-4'
                       : 'border border-transparent font-semibold text-[#103447] hover:border-[#5e7a76] hover:bg-[#f4f7f6]',

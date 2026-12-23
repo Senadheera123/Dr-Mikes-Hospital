@@ -1,0 +1,358 @@
+---
+import { clinics, doctors } from '../lib/data';
+import { evaluateAndSortDoctors, getColomboTodayISO } from '../lib/colomboTime';
+import { localePath, t, type Locale } from '../lib/i18n';
+import type { Weekday } from '../lib/schema';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const todayISO = getColomboTodayISO();
+const evaluated = evaluateAndSortDoctors(doctors, todayISO);
+
+const weekdays: Weekday[] = [
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+  'sunday',
+];
+
+const clinicTitleById = new Map(clinics.map((c) => [c.id, t(lang, c.titleKey)]));
+---
+
+<div class="grid items-start gap-8 min-[800px]:grid-cols-12">
+  <aside class="card-clinical space-y-5 min-[800px]:sticky min-[800px]:top-24 min-[800px]:col-span-4">
+    <h2 class="text-[1.25rem]">{t(lang, 'doctors.filterHeading')}</h2>
+    <search>
+      <form id="doctor-filter-form" class="space-y-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="doc-search" class="font-bold text-[#103447]">
+            {t(lang, 'doctors.searchLabel')}
+          </label>
+          <span id="doc-search-hint" class="text-[0.875rem] text-[#355261]">
+            {t(lang, 'doctors.searchHint')}
+          </span>
+          <input
+            id="doc-search"
+            name="q"
+            type="search"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-describedby="doc-search-hint"
+            class="w-full rounded-xl border-2 border-[#5e7a76] bg-white px-3.5 py-2.5 text-[1rem] text-[#103447]"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="doc-specialty" class="font-bold text-[#103447]">
+            {t(lang, 'doctors.specialtyLabel')}
+          </label>
+          <select
+            id="doc-specialty"
+            name="specialty"
+            class="w-full rounded-xl border-2 border-[#5e7a76] bg-white px-3.5 py-2.5 text-[1rem] text-[#103447]"
+          >
+            <option value="">{t(lang, 'doctors.specialtyAll')}</option>
+            {
+              clinics.map((clinic) => (
+                <option value={clinic.id}>{t(lang, clinic.titleKey)}</option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="doc-weekday" class="font-bold text-[#103447]">
+            {t(lang, 'doctors.weekdayLabel')}
+          </label>
+          <select
+            id="doc-weekday"
+            name="weekday"
+            class="w-full rounded-xl border-2 border-[#5e7a76] bg-white px-3.5 py-2.5 text-[1rem] text-[#103447]"
+          >
+            <option value="">{t(lang, 'doctors.weekdayAll')}</option>
+            {
+              weekdays.map((day) => (
+                <option value={day}>{t(lang, `weekday.${day}`)}</option>
+              ))
+            }
+          </select>
+        </div>
+
+        <button id="doc-reset" type="button" class="btn-secondary w-full">
+          {t(lang, 'doctors.resetButton')}
+        </button>
+      </form>
+    </search>
+  </aside>
+
+  <section class="space-y-5 min-[800px]:col-span-8">
+    <p
+      id="doc-live-count"
+      role="status"
+      aria-live="polite"
+      data-count-template={t(lang, 'doctors.countTemplate')}
+      class="rounded-xl border border-[#c5d6d2] bg-[#f4f7f6] px-4 py-3 text-[1rem] font-bold text-[#103447]"
+    >
+      {t(lang, 'doctors.countTemplate').replace('{count}', String(evaluated.length))}
+    </p>
+
+    {
+      evaluated.length === 0 ? (
+        <div class="notice-amber space-y-4 p-6">
+          <p class="font-semibold leading-relaxed">{t(lang, 'doctors.placeholderEmpty')}</p>
+          <div>
+            <a href={`${localePath(lang, 'contact')}#phone`} class="btn-primary">
+              {t(lang, 'doctors.contactFallback')}
+            </a>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div
+            id="doc-empty-filter"
+            hidden
+            class="notice-amber space-y-4 p-6"
+          >
+            <p class="font-bold">{t(lang, 'doctors.noMatches')}</p>
+            <div id="doc-suggestions-wrap" hidden class="space-y-2">
+              <p class="text-[0.9375rem] font-semibold">{t(lang, 'doctors.didYouMean')}</p>
+              <div id="doc-suggestions" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="doc-empty-reset" type="button" class="btn-secondary">
+                {t(lang, 'doctors.resetButton')}
+              </button>
+              <a href={`${localePath(lang, 'contact')}#phone`} class="btn-primary">
+                {t(lang, 'doctors.contactFallback')}
+              </a>
+            </div>
+          </div>
+
+          <ul id="doc-card-list" role="list" class="grid gap-5 list-none">
+            {
+              evaluated.map(({ doctor, validSessions, upcomingExceptions }) => {
+                const weekdaysSet = Array.from(new Set(validSessions.map((s) => s.weekday)));
+                const searchTokens = [
+                  doctor.approvedDisplayName,
+                  ...doctor.aliases,
+                ]
+                  .join(' ')
+                  .toLowerCase();
+
+                return (
+                  <li
+                    data-doctor-card
+                    data-doc-id={doctor.id}
+                    data-doc-name={doctor.approvedDisplayName}
+                    data-doc-tokens={searchTokens}
+                    data-doc-specialty={doctor.specialtyId}
+                    data-doc-weekdays={weekdaysSet.join(',')}
+                  >
+                    <article class="card-clinical space-y-4 p-6">
+                      <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="space-y-1">
+                          <h2 class="text-[1.375rem]">{doctor.approvedDisplayName}</h2>
+                          <p class="font-semibold text-[#004d46]">
+                            {clinicTitleById.get(doctor.specialtyId) ?? doctor.specialtyId}
+                          </p>
+                        </div>
+                        <a
+                          href={`${localePath(lang, 'appointment')}?doctor=${encodeURIComponent(doctor.id)}`}
+                          class="btn-primary"
+                        >
+                          {t(lang, 'doctors.requestAction')}
+                        </a>
+                      </div>
+
+                      <div class="space-y-2 border-t border-[#c5d6d2] pt-3">
+                        <h3 class="text-[1rem] font-bold text-[#103447]">
+                          {t(lang, 'doctors.sessionHeading')}
+                        </h3>
+                        <ul role="list" class="grid gap-2 list-none min-[600px]:grid-cols-2">
+                          {
+                            validSessions.map((session) => (
+                              <li class="rounded-lg border border-[#c5d6d2] bg-[#f4f7f6] px-3.5 py-2 text-[0.9375rem]">
+                                <strong>{t(lang, `weekday.${session.weekday}`)}:</strong>{' '}
+                                {session.startLocal}–{session.endLocal}
+                              </li>
+                            ))
+                          }
+                        </ul>
+                        {
+                          upcomingExceptions.length > 0 && (
+                            <p class="notice-amber text-[0.9375rem] font-semibold">
+                              {t(lang, 'doctors.sessionCancelled')} {upcomingExceptions.join(', ')}
+                            </p>
+                          )
+                        }
+                        <p class="text-[0.875rem] text-[#355261]">
+                          {t(lang, 'doctors.sessionDisclaimer')}
+                        </p>
+                      </div>
+                    </article>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </>
+      )
+    }
+  </section>
+</div>
+
+<script>
+  function normalizeText(raw: string): string {
+    return raw.toLowerCase().trim().replace(/\s+/g, ' ');
+  }
+
+  function editDistance(a: string, b: string): number {
+    if (Math.abs(a.length - b.length) > 4) return 99;
+    const dp: number[][] = Array.from({ length: a.length + 1 }, () =>
+      new Array(b.length + 1).fill(0)
+    );
+    for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+    for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + cost
+        );
+      }
+    }
+    return dp[a.length][b.length];
+  }
+
+  const form = document.getElementById('doctor-filter-form') as HTMLFormElement | null;
+  const searchInput = document.getElementById('doc-search') as HTMLInputElement | null;
+  const specialtySelect = document.getElementById('doc-specialty') as HTMLSelectElement | null;
+  const weekdaySelect = document.getElementById('doc-weekday') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('doc-reset');
+  const emptyResetBtn = document.getElementById('doc-empty-reset');
+  const countEl = document.getElementById('doc-live-count');
+  const emptyWrap = document.getElementById('doc-empty-filter');
+  const suggestionsWrap = document.getElementById('doc-suggestions-wrap');
+  const suggestionsContainer = document.getElementById('doc-suggestions');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-doctor-card]'));
+
+  if (form && searchInput && specialtySelect && weekdaySelect && countEl) {
+    let announceTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const params = new URLSearchParams(window.location.search);
+    const initialSpecialty = params.get('specialty');
+    if (initialSpecialty && Array.from(specialtySelect.options).some((o) => o.value === initialSpecialty)) {
+      specialtySelect.value = initialSpecialty;
+    }
+
+    const applyFilters = (announcePolite = true) => {
+      if (cards.length === 0) return;
+
+      const query = normalizeText(searchInput.value);
+      const specialty = specialtySelect.value;
+      const weekday = weekdaySelect.value;
+
+      let shown = 0;
+      for (const card of cards) {
+        const tokens = card.dataset.docTokens ?? '';
+        const docSpec = card.dataset.docSpecialty ?? '';
+        const docDays = (card.dataset.docWeekdays ?? '').split(',');
+
+        const matchQuery = !query || tokens.includes(query);
+        const matchSpec = !specialty || docSpec === specialty;
+        const matchDay = !weekday || docDays.includes(weekday);
+
+        const visible = matchQuery && matchSpec && matchDay;
+        card.hidden = !visible;
+        if (visible) shown++;
+      }
+
+      if (emptyWrap) {
+        emptyWrap.hidden = shown > 0;
+      }
+
+      if (shown === 0 && query.length >= 3 && suggestionsWrap && suggestionsContainer) {
+        suggestionsContainer.replaceChildren();
+        const candidates: Array<{ name: string; token: string; score: number }> = [];
+        for (const card of cards) {
+          const displayName = card.dataset.docName ?? '';
+          const words = (card.dataset.docTokens ?? '')
+            .split(/\s+/)
+            .filter((w) => w.length >= 3 && w !== 'synthetic' && w !== 'test' && w !== 'only]');
+          let best = 99;
+          let bestWord = displayName;
+          for (const w of words) {
+            const cleanW = w.replace(/[^a-z0-9]/gi, '');
+            if (cleanW.length < 3) continue;
+            const d = editDistance(query, cleanW);
+            if (d < best) {
+              best = d;
+              bestWord = cleanW;
+            }
+          }
+          if (best <= 2) {
+            candidates.push({ name: displayName, token: bestWord, score: best });
+          }
+        }
+        candidates.sort((a, b) => a.score - b.score);
+
+        for (const cand of candidates.slice(0, 3)) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-secondary text-[0.9375rem]';
+          btn.textContent = cand.name;
+          btn.addEventListener('click', () => {
+            searchInput.value = cand.token;
+            applyFilters(true);
+            searchInput.focus();
+          });
+          suggestionsContainer.appendChild(btn);
+        }
+        suggestionsWrap.hidden = candidates.length === 0;
+      } else if (suggestionsWrap) {
+        suggestionsWrap.hidden = true;
+      }
+
+      const tpl = countEl.dataset.countTemplate ?? '{count}';
+      const nextText = tpl.replace('{count}', String(shown));
+      if (announcePolite) {
+        clearTimeout(announceTimer);
+        announceTimer = setTimeout(() => {
+          countEl.textContent = nextText;
+        }, 180);
+      } else {
+        countEl.textContent = nextText;
+      }
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFilters(true);
+    });
+    searchInput.addEventListener('input', () => applyFilters(true));
+    specialtySelect.addEventListener('change', () => applyFilters(true));
+    weekdaySelect.addEventListener('change', () => applyFilters(true));
+
+    const resetAll = () => {
+      searchInput.value = '';
+      specialtySelect.value = '';
+      weekdaySelect.value = '';
+      applyFilters(true);
+      searchInput.focus();
+    };
+
+    resetBtn?.addEventListener('click', resetAll);
+    emptyResetBtn?.addEventListener('click', resetAll);
+
+    applyFilters(false);
+  }
+</script>

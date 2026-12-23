@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { services } from '../../lib/data';
+import { LOCALES, localePath, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+
+<BaseLayout lang={lang} title={t(lang, 'services.pageTitle')} currentSlug="services">
+  <div class="mb-8 max-w-3xl space-y-3">
+    <h1 id="page-title" tabindex="-1">{t(lang, 'services.heading')}</h1>
+    <p class="text-[#355261]">{t(lang, 'services.lead')}</p>
+  </div>
+
+  <div class="notice-amber mb-8 p-5">
+    <p class="font-semibold leading-relaxed">{t(lang, 'hours.draftBanner')}</p>
+  </div>
+
+  <nav aria-label={t(lang, 'services.jumpHeading')} class="mb-8">
+    <p class="mb-2.5 text-[0.9375rem] font-bold text-[#103447]">
+      {t(lang, 'services.jumpHeading')}
+    </p>
+    <ul class="flex flex-wrap gap-2 list-none">
+      {
+        services.map((svc) => (
+          <li>
+            <a
+              href={`#service-${svc.id}`}
+              class="touch-target inline-flex items-center rounded-xl border border-[#5e7a76] bg-[#f4f7f6] px-3.5 py-2 text-[0.9375rem] font-semibold text-[#103447] no-underline hover:bg-[#e7f5f2]"
+            >
+              {t(lang, svc.titleKey)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <ul role="list" class="grid gap-5 list-none min-[800px]:grid-cols-2">
+    {
+      services.map((svc) => (
+        <li class="flex">
+          <ServiceCard lang={lang} service={svc} />
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-10 flex flex-wrap gap-4 border-t border-[#c5d6d2] pt-8">
+    <a href={localePath(lang, 'clinics')} class="btn-secondary">
+      {t(lang, 'nav.clinics')}
+    </a>
+    <a href={`${localePath(lang, 'contact')}#phone`} class="btn-primary">
+      {t(lang, 'doctors.contactFallback')}
+    </a>
+  </div>
+</BaseLayout>

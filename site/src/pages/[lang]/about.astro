@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { hospital } from '../../lib/data';
+import { LOCALES, localePath, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+
+<BaseLayout lang={lang} title={t(lang, 'about.pageTitle')} currentSlug="about">
+  <div class="mb-8 max-w-3xl space-y-3">
+    <h1 id="page-title" tabindex="-1">{t(lang, 'about.heading')}</h1>
+    <p class="text-[#355261]">{t(lang, 'about.lead')}</p>
+  </div>
+
+  <div class="grid items-start gap-6 min-[800px]:grid-cols-12">
+    <div class="space-y-6 min-[800px]:col-span-7">
+      <article class="card-clinical space-y-3 p-6">
+        <h2 class="text-[1.375rem]">{t(lang, 'about.scopeHeading')}</h2>
+        <p class="leading-relaxed text-[#355261]">{t(lang, 'about.scopeBody')}</p>
+        <div class="pt-2">
+          <a href={localePath(lang, 'services')} class="btn-secondary">
+            {t(lang, 'home.viewAllServices')}
+          </a>
+        </div>
+      </article>
+
+      <article class="notice-amber space-y-3 p-6">
+        <h2 class="text-[1.25rem] text-[#7a3e00]">{t(lang, 'about.placeholderHeading')}</h2>
+        <p class="leading-relaxed">{t(lang, 'about.placeholderBody')}</p>
+      </article>
+    </div>
+
+    <aside class="card-clinical space-y-4 p-6 min-[800px]:col-span-5">
+      <h2 class="text-[1.25rem]">{t(lang, 'home.contactHeading')}</h2>
+      <dl class="space-y-3 text-[1rem]">
+        <div>
+          <dt class="font-bold">{t(lang, 'home.addressLabel')}</dt>
+          <dd class="mt-0.5 text-[#355261]">
+            {hospital.address.value} ({t(lang, 'status.draftTag')})
+          </dd>
+        </div>
+        <div>
+          <dt class="font-bold">{t(lang, 'home.phoneLabel')}</dt>
+          <dd class="mt-0.5 text-[#355261]">
+            {hospital.mainPhone.value} ({t(lang, 'status.unavailableAction')})
+          </dd>
+        </div>
+      </dl>
+      <a href={localePath(lang, 'contact')} class="btn-primary w-full">
+        {t(lang, 'home.contactLink')}
+      </a>
+    </aside>
+  </div>
+</BaseLayout>

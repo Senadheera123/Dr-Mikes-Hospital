@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ActionControl from '../../components/ActionControl.astro';
+import { facilities, hospital, insurance } from '../../lib/data';
+import { LOCALES, localePath, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const allSections = [...facilities, ...insurance];
+---
+
+<BaseLayout lang={lang} title={t(lang, 'visit.pageTitle')} currentSlug="visit">
+  <div class="mb-8 max-w-3xl space-y-3">
+    <h1 id="page-title" tabindex="-1">{t(lang, 'visit.heading')}</h1>
+    <p class="text-[#355261]">{t(lang, 'visit.lead')}</p>
+  </div>
+
+  <div class="grid items-start gap-8 min-[800px]:grid-cols-12">
+    <div class="space-y-6 min-[800px]:col-span-7">
+      {
+        allSections.map((sec) => (
+          <article id={`visit-${sec.id}`} class="card-clinical space-y-3 p-6">
+            <h2 class="text-[1.375rem]">{t(lang, sec.titleKey)}</h2>
+            <p class="notice-amber font-medium leading-relaxed">
+              {t(lang, sec.bodyKey)}
+            </p>
+          </article>
+        ))
+      }
+
+      <article class="card-clinical space-y-4 p-6">
+        <h2 class="text-[1.375rem]">{t(lang, 'visit.checklistHeading')}</h2>
+        <ul class="list-disc space-y-2.5 pl-5 text-[#355261]">
+          <li>{t(lang, 'visit.check1')}</li>
+          <li>{t(lang, 'visit.check2')}</li>
+          <li>{t(lang, 'visit.check3')}</li>
+        </ul>
+      </article>
+    </div>
+
+    <aside class="space-y-6 min-[800px]:sticky min-[800px]:top-24 min-[800px]:col-span-5">
+      <section
+        id="payment"
+        aria-labelledby="payment-heading"
+        class="card-clinical space-y-4 border-2 border-[#00665d] bg-[#f4f7f6] p-6"
+      >
+        <h2 id="payment-heading" class="text-[1.375rem]">
+          {t(lang, 'visit.paymentHeading')}
+        </h2>
+        <p class="leading-relaxed text-[#355261]">
+          {t(lang, 'visit.paymentBody')}
+        </p>
+        <div>
+          <ActionControl
+            field={hospital.gateway}
+            verifiedLabel={t(lang, 'visit.paymentHeading')}
+            unavailableLabel={t(lang, 'visit.paymentDisabledButton')}
+          />
+        </div>
+        <div class="border-t border-[#c5d6d2] pt-3">
+          <a href={`${localePath(lang, 'contact')}#phone`} class="btn-secondary w-full">
+            {t(lang, 'doctors.contactFallback')}
+          </a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</BaseLayout>

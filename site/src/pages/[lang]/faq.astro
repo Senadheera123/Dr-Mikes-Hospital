@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { faqs } from '../../lib/data';
+import { LOCALES, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+
+const groups = [
+  {
+    id: 'faq-group-emergency',
+    headingKey: 'faq.groupEmergency',
+    items: faqs.filter((f) => f.category === 'emergency'),
+  },
+  {
+    id: 'faq-group-channelling',
+    headingKey: 'faq.groupChannelling',
+    items: faqs.filter((f) => f.category === 'channelling' || f.category === 'packages'),
+  },
+  {
+    id: 'faq-group-billing',
+    headingKey: 'faq.groupBillingPrivacy',
+    items: faqs.filter((f) => f.category === 'billing' || f.category === 'privacy'),
+  },
+];
+---
+
+<BaseLayout lang={lang} title={t(lang, 'faq.pageTitle')} currentSlug="faq">
+  <div class="mb-8 max-w-3xl space-y-3">
+    <h1 id="page-title" tabindex="-1">{t(lang, 'faq.heading')}</h1>
+    <p class="text-[#355261]">{t(lang, 'faq.lead')}</p>
+  </div>
+
+  <div class="max-w-3xl space-y-10">
+    {
+      groups.map((group) => (
+        <section aria-labelledby={group.id} class="space-y-4">
+          <h2 id={group.id} class="text-[1.375rem]">
+            {t(lang, group.headingKey)}
+          </h2>
+          <div class="space-y-3">
+            {group.items.map((item) => (
+              <details class="faq-item">
+                <summary>{t(lang, item.titleKey)}</summary>
+                <div class="faq-body">
+                  <p class="leading-relaxed">{t(lang, item.bodyKey)}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

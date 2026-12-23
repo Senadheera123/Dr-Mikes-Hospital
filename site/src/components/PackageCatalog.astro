@@ -1,0 +1,345 @@
+---
+import { packages } from '../lib/data';
+import { getColomboTodayISO, isOnOrAfterColomboToday } from '../lib/colomboTime';
+import { localePath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const todayISO = getColomboTodayISO();
+
+const visiblePackages = packages.filter(
+  (pkg) =>
+    pkg.status !== 'missing' &&
+    pkg.status !== 'expired' &&
+    pkg.status !== 'disputed' &&
+    isOnOrAfterColomboToday(pkg.validUntil, todayISO)
+);
+
+const serializedPackages = visiblePackages.map((pkg) => ({
+  id: pkg.id,
+  title: t(lang, pkg.titleKey),
+  priceDisplay:
+    pkg.amountLKR !== null
+      ? `LKR ${pkg.amountLKR.toLocaleString('en-LK')}`
+      : t(lang, 'packages.priceMissing'),
+  canRequest: pkg.amountLKR !== null,
+  requestHref: `${localePath(lang, 'appointment')}?package=${encodeURIComponent(pkg.id)}`,
+  validUntil: pkg.validUntil,
+  inclusions: pkg.inclusions,
+  exclusions: pkg.exclusions,
+}));
+
+const labels = {
+  compareToggle: t(lang, 'packages.compareToggle'),
+  compareSelected: t(lang, 'packages.compareSelected'),
+  requestAction: t(lang, 'packages.requestAction'),
+  requestUnavailable: t(lang, 'packages.requestUnavailable'),
+  fieldCol: t(lang, 'packages.compareFieldCol'),
+  priceRow: t(lang, 'packages.comparePriceRow'),
+  validRow: t(lang, 'packages.compareValidRow'),
+  incRow: t(lang, 'packages.compareIncRow'),
+  excRow: t(lang, 'packages.compareExcRow'),
+  actionRow: t(lang, 'packages.compareActionRow'),
+};
+---
+
+{
+  serializedPackages.length === 0 ? (
+    <div class="notice-amber space-y-4 p-6">
+      <p class="font-semibold leading-relaxed">{t(lang, 'packages.placeholderEmpty')}</p>
+      <div>
+        <a href={`${localePath(lang, 'contact')}#phone`} class="btn-primary">
+          {t(lang, 'doctors.contactFallback')}
+        </a>
+      </div>
+    </div>
+  ) : (
+    <div
+      id="package-catalog-root"
+      data-packages={JSON.stringify(serializedPackages)}
+      data-labels={JSON.stringify(labels)}
+      class="space-y-10"
+    >
+      <ul role="list" class="grid gap-6 list-none min-[800px]:grid-cols-2">
+        {
+          serializedPackages.map((pkg) => (
+            <li class="flex">
+              <article class="card-clinical flex w-full flex-col justify-between gap-6 p-6">
+                <div class="space-y-4">
+                  <div class="space-y-1.5">
+                    <h2 class="text-[1.375rem]">{pkg.title}</h2>
+                    <p
+                      class:list={[
+                        'text-[1.25rem] font-bold',
+                        pkg.canRequest ? 'text-[#004d46]' : 'text-[#7a3e00]',
+                      ]}
+                    >
+                      {pkg.priceDisplay}
+                    </p>
+                    <p class="text-[0.9375rem] font-medium text-[#355261]">
+                      {t(lang, 'packages.validUntil')}: <strong>{pkg.validUntil}</strong>
+                    </p>
+                  </div>
+
+                  <div class="space-y-2 border-t border-[#c5d6d2] pt-3">
+                    <h3 class="text-[1rem] font-bold">{t(lang, 'packages.inclusionsHeading')}</h3>
+                    <ul class="list-disc space-y-1 pl-5 text-[0.9375rem] text-[#355261]">
+                      {pkg.inclusions.map((inc) => (
+                        <li>{inc}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="space-y-2 border-t border-[#c5d6d2] pt-3">
+                    <h3 class="text-[1rem] font-bold">{t(lang, 'packages.exclusionsHeading')}</h3>
+                    <ul class="list-disc space-y-1 pl-5 text-[0.9375rem] text-[#355261]">
+                      {pkg.exclusions.map((exc) => (
+                        <li>{exc}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 border-t border-[#c5d6d2] pt-4">
+                  {
+                    pkg.canRequest ? (
+                      <a href={pkg.requestHref} class="btn-primary flex-1">
+                        {t(lang, 'packages.requestAction')}
+                      </a>
+                    ) : (
+                      <span
+                        role="status"
+                        class="notice-amber flex-1 text-center text-[0.9375rem] font-semibold"
+                      >
+                        {t(lang, 'packages.requestUnavailable')}
+                      </span>
+                    )
+                  }
+                  <button
+                    type="button"
+                    data-compare-btn
+                    data-pkg-id={pkg.id}
+                    aria-pressed="false"
+                    class="btn-secondary"
+                  >
+                    {t(lang, 'packages.compareToggle')}
+                  </button>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+
+      <section
+        aria-labelledby="compare-heading"
+        class="card-clinical space-y-4 border-2 border-[#00665d] bg-[#f4f7f6] p-6"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="compare-heading" class="text-[1.375rem]">
+            {t(lang, 'packages.compareHeading')}
+          </h2>
+          <button
+            id="compare-clear-btn"
+            type="button"
+            hidden
+            class="btn-secondary text-[0.9375rem]"
+          >
+            {t(lang, 'packages.compareClear')}
+          </button>
+        </div>
+
+        <p id="compare-empty-hint" class="text-[#355261]">
+          {t(lang, 'packages.compareEmptyHint')}
+        </p>
+
+        <div
+          id="compare-table-region"
+          tabindex="0"
+          role="region"
+          aria-labelledby="compare-heading"
+          hidden
+          class="overflow-x-auto rounded-xl border border-[#5e7a76] bg-white"
+        >
+          <table class="w-full border-collapse text-left text-[0.9375rem]">
+            <caption class="visually-hidden">{t(lang, 'packages.compareHeading')}</caption>
+            <thead id="compare-thead" class="bg-[#e7f5f2] text-[#103447]"></thead>
+            <tbody id="compare-tbody" class="divide-y divide-[#c5d6d2]"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+<script>
+  interface SerializedPkg {
+    id: string;
+    title: string;
+    priceDisplay: string;
+    canRequest: boolean;
+    requestHref: string;
+    validUntil: string;
+    inclusions: string[];
+    exclusions: string[];
+  }
+
+  const root = document.getElementById('package-catalog-root');
+  if (root) {
+    const pkgs: SerializedPkg[] = JSON.parse(root.dataset.packages ?? '[]');
+    const labels: Record<string, string> = JSON.parse(root.dataset.labels ?? '{}');
+    const pkgById = new Map(pkgs.map((p) => [p.id, p]));
+    const compareButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-compare-btn]')
+    );
+    const clearBtn = document.getElementById('compare-clear-btn') as HTMLButtonElement | null;
+    const emptyHint = document.getElementById('compare-empty-hint');
+    const tableRegion = document.getElementById('compare-table-region');
+    const thead = document.getElementById('compare-thead');
+    const tbody = document.getElementById('compare-tbody');
+
+    let selectedIds: string[] = [];
+
+    const createCell = (tag: 'th' | 'td', text: string, scope?: 'col' | 'row') => {
+      const el = document.createElement(tag);
+      el.className = 'p-4 align-top border-r last:border-r-0 border-[#c5d6d2]';
+      if (scope) el.setAttribute('scope', scope);
+      el.textContent = text;
+      return el;
+    };
+
+    const createListCell = (items: string[]) => {
+      const td = document.createElement('td');
+      td.className = 'p-4 align-top border-r last:border-r-0 border-[#c5d6d2]';
+      const ul = document.createElement('ul');
+      ul.className = 'list-disc pl-5 space-y-1';
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      }
+      td.appendChild(ul);
+      return td;
+    };
+
+    const renderComparison = () => {
+      for (const btn of compareButtons) {
+        const id = btn.dataset.pkgId ?? '';
+        const isSelected = selectedIds.includes(id);
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.textContent = isSelected ? labels.compareSelected : labels.compareToggle;
+        if (isSelected) {
+          btn.classList.add('bg-[#00665d]', 'text-white', 'border-[#00665d]');
+        } else {
+          btn.classList.remove('bg-[#00665d]', 'text-white', 'border-[#00665d]');
+        }
+      }
+
+      const chosen = selectedIds
+        .map((id) => pkgById.get(id))
+        .filter((p): p is SerializedPkg => Boolean(p));
+
+      if (clearBtn) clearBtn.hidden = chosen.length === 0;
+      if (emptyHint) emptyHint.hidden = chosen.length > 0;
+      if (!tableRegion || !thead || !tbody) return;
+
+      if (chosen.length === 0) {
+        tableRegion.hidden = true;
+        thead.replaceChildren();
+        tbody.replaceChildren();
+        return;
+      }
+
+      tableRegion.hidden = false;
+      thead.replaceChildren();
+      tbody.replaceChildren();
+
+      const headRow = document.createElement('tr');
+      headRow.appendChild(createCell('th', labels.fieldCol, 'col'));
+      for (const pkg of chosen) {
+        headRow.appendChild(createCell('th', pkg.title, 'col'));
+      }
+      thead.appendChild(headRow);
+
+      // Row 1: Price
+      const priceRow = document.createElement('tr');
+      priceRow.appendChild(createCell('th', labels.priceRow, 'row'));
+      for (const pkg of chosen) {
+        const td = createCell('td', pkg.priceDisplay);
+        td.classList.add('font-bold');
+        priceRow.appendChild(td);
+      }
+      tbody.appendChild(priceRow);
+
+      // Row 2: Valid Until
+      const validRow = document.createElement('tr');
+      validRow.appendChild(createCell('th', labels.validRow, 'row'));
+      for (const pkg of chosen) {
+        validRow.appendChild(createCell('td', pkg.validUntil));
+      }
+      tbody.appendChild(validRow);
+
+      // Row 3: Inclusions
+      const incRow = document.createElement('tr');
+      incRow.appendChild(createCell('th', labels.incRow, 'row'));
+      for (const pkg of chosen) {
+        incRow.appendChild(createListCell(pkg.inclusions));
+      }
+      tbody.appendChild(incRow);
+
+      // Row 4: Exclusions
+      const excRow = document.createElement('tr');
+      excRow.appendChild(createCell('th', labels.excRow, 'row'));
+      for (const pkg of chosen) {
+        excRow.appendChild(createListCell(pkg.exclusions));
+      }
+      tbody.appendChild(excRow);
+
+      // Row 5: Action
+      const actRow = document.createElement('tr');
+      actRow.appendChild(createCell('th', labels.actionRow, 'row'));
+      for (const pkg of chosen) {
+        const td = document.createElement('td');
+        td.className = 'p-4 align-top border-r last:border-r-0 border-[#c5d6d2]';
+        if (pkg.canRequest) {
+          const a = document.createElement('a');
+          a.href = pkg.requestHref;
+          a.className = 'btn-primary';
+          a.textContent = labels.requestAction;
+          td.appendChild(a);
+        } else {
+          const span = document.createElement('span');
+          span.className = 'text-[#7a3e00] font-semibold';
+          span.textContent = labels.requestUnavailable;
+          td.appendChild(span);
+        }
+        actRow.appendChild(td);
+      }
+      tbody.appendChild(actRow);
+    };
+
+    for (const btn of compareButtons) {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pkgId ?? '';
+        if (!id) return;
+        if (selectedIds.includes(id)) {
+          selectedIds = selectedIds.filter((x) => x !== id);
+        } else if (selectedIds.length < 2) {
+          selectedIds = [...selectedIds, id];
+        } else {
+          // Keep the most recent selection plus the newly clicked package (max 2)
+          selectedIds = [selectedIds[1], id];
+        }
+        renderComparison();
+      });
+    }
+
+    clearBtn?.addEventListener('click', () => {
+      selectedIds = [];
+      renderComparison();
+    });
+  }
+</script>

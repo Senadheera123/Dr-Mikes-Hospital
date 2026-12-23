@@ -1,0 +1,35 @@
+---
+import type { VerifiedField } from '../lib/schema';
+
+interface Props {
+  field: VerifiedField;
+  hrefPrefix?: '' | 'tel:' | 'mailto:';
+  verifiedLabel: string;
+  unavailableLabel: string;
+}
+
+const { field, hrefPrefix = '', verifiedLabel, unavailableLabel } = Astro.props;
+const isVerified = field.status === 'verified' && !field.value.includes('[PLACEHOLDER]');
+const cleanTarget =
+  hrefPrefix === 'tel:' ? field.value.replace(/[\s-]+/g, '') : field.value;
+const href = `${hrefPrefix}${cleanTarget}`;
+---
+
+{
+  isVerified ? (
+    <a
+      href={href}
+      rel={hrefPrefix === '' ? 'noopener noreferrer' : undefined}
+      class="btn-primary"
+    >
+      {verifiedLabel}
+    </a>
+  ) : (
+    <span
+      role="status"
+      class="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-[#b35900] bg-[#fff6e8] px-4 py-2.5 text-center text-[0.9375rem] font-bold text-[#7a3e00]"
+    >
+      {unavailableLabel}
+    </span>
+  )
+}

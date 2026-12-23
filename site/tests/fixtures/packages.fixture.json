@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fixture-pkg-basic",
+    "titleKey": "fixture.pkgBasic.title",
+    "inclusions": [
+      "Synthetic test item: Fasting blood glucose [FIXTURE]",
+      "Synthetic test item: Full blood count [FIXTURE]",
+      "Synthetic test item: Lipid profile [FIXTURE]"
+    ],
+    "exclusions": [
+      "Specialist follow-up consultation billed separately [FIXTURE]"
+    ],
+    "amountLKR": 4500,
+    "validUntil": "2027-06-30",
+    "status": "verified",
+    "evidenceRef": "SYNTHETIC-FIXTURE-ONLY",
+    "reviewBy": "2027-06-30"
+  },
+  {
+    "id": "fixture-pkg-cardio",
+    "titleKey": "fixture.pkgCardio.title",
+    "inclusions": [
+      "Synthetic test item: Resting ECG [FIXTURE]",
+      "Synthetic test item: Lipid profile [FIXTURE]",
+      "Synthetic test item: Fasting blood glucose [FIXTURE]",
+      "Synthetic test item: Serum creatinine [FIXTURE]"
+    ],
+    "exclusions": [
+      "Echocardiogram not included [FIXTURE]",
+      "Medication not included [FIXTURE]"
+    ],
+    "amountLKR": 9800,
+    "validUntil": "2027-06-30",
+    "status": "verified",
+    "evidenceRef": "SYNTHETIC-FIXTURE-ONLY",
+    "reviewBy": "2027-06-30"
+  },
+  {
+    "id": "fixture-pkg-unpriced",
+    "titleKey": "fixture.pkgUnpriced.title",
+    "inclusions": [
+      "Synthetic test item: Basic urine analysis [FIXTURE]"
+    ],
+    "exclusions": [
+      "Awaiting finance tariff sign-off [FIXTURE]"
+    ],
+    "amountLKR": null,
+    "validUntil": "2027-06-30",
+    "status": "draft",
+    "evidenceRef": "SYNTHETIC-FIXTURE-ONLY",
+    "reviewBy": "2027-06-30"
+  },
+  {
+    "id": "fixture-pkg-expired",
+    "titleKey": "fixture.pkgExpired.title",
+    "inclusions": [
+      "Synthetic expired item [FIXTURE]"
+    ],
+    "exclusions": [
+      "Expired offer [FIXTURE]"
+    ],
+    "amountLKR": 3200,
+    "validUntil": "2025-12-31",
+    "status": "expired",
+    "evidenceRef": "SYNTHETIC-FIXTURE-ONLY",
+    "reviewBy": "2025-12-31"
+  }
+]

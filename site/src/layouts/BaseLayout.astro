@@ -21,6 +21,7 @@ const { lang, title, currentSlug = '' } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
@@ -31,7 +32,7 @@ const { lang, title, currentSlug = '' } = Astro.props;
     <DemoBanner lang={lang} />
     <EmergencyStrip lang={lang} />
     <Header lang={lang} currentSlug={currentSlug} />
-    <main id="main-content" class="site-container py-6 min-[800px]:py-10">
+    <main id="main-content" class="site-container py-7 min-[800px]:py-11">
       <slot />
     </main>
     <Footer lang={lang} />

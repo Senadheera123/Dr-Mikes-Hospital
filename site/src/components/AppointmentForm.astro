@@ -1,0 +1,481 @@
+---
+import { doctors, packages } from '../lib/data';
+import { evaluateAndSortDoctors, getColomboTodayISO, isOnOrAfterColomboToday } from '../lib/colomboTime';
+import { localePath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const todayISO = getColomboTodayISO();
+
+const activeDoctors = evaluateAndSortDoctors(doctors, todayISO).map((d) => ({
+  value: `doctor:${d.doctor.id}`,
+  id: d.doctor.id,
+  kind: 'doctor' as const,
+  label: d.doctor.approvedDisplayName,
+}));
+
+const activePackages = packages
+  .filter(
+    (p) =>
+      p.status !== 'missing' &&
+      p.status !== 'expired' &&
+      p.status !== 'disputed' &&
+      p.amountLKR !== null &&
+      isOnOrAfterColomboToday(p.validUntil, todayISO)
+  )
+  .map((p) => ({
+    value: `package:${p.id}`,
+    id: p.id,
+    kind: 'package' as const,
+    label: `${t(lang, p.titleKey)} (LKR ${p.amountLKR?.toLocaleString('en-LK')})`,
+  }));
+
+const hasApprovedTargets = activeDoctors.length > 0 || activePackages.length > 0;
+
+const clientMessages = {
+  errorTarget: t(lang, 'form.errorTarget'),
+  errorName: t(lang, 'form.errorName'),
+  errorPhone: t(lang, 'form.errorPhone'),
+  errorDate: t(lang, 'form.errorDate'),
+  demoSuccess: t(lang, 'form.demoSuccess'),
+};
+---
+
+<div class="grid items-start gap-8 min-[800px]:grid-cols-12">
+  <div class="space-y-6 min-[800px]:col-span-7">
+    <noscript>
+      <div class="notice-amber p-5 font-semibold">
+        {t(lang, 'form.noJsNotice')}
+      </div>
+    </noscript>
+
+    {
+      !hasApprovedTargets && (
+        <div class="notice-amber space-y-3 p-5">
+          <p class="font-semibold leading-relaxed">
+            {t(lang, 'appointment.unavailableRosterNotice')}
+          </p>
+          <a href={`${localePath(lang, 'contact')}#phone`} class="btn-secondary">
+            {t(lang, 'doctors.contactFallback')}
+          </a>
+        </div>
+      )
+    }
+
+    <div
+      id="selected-service-banner"
+      hidden
+      class="rounded-xl border-2 border-[#00665d] bg-[#e7f5f2] px-5 py-4 text-[#103447]"
+    >
+      <span class="font-semibold">{t(lang, 'form.selectedBannerLabel')}</span>{' '}
+      <strong id="selected-service-name" class="font-bold"></strong>
+    </div>
+
+    <form
+      id="appointment-demo-form"
+      novalidate
+      data-targets={JSON.stringify([...activeDoctors, ...activePackages])}
+      data-messages={JSON.stringify(clientMessages)}
+      class="card-clinical space-y-6 p-6"
+    >
+      <!-- Field 1 of 4: Doctor or Health Package -->
+      <div class="flex flex-col gap-1.5">
+        <label for="req-target" class="font-bold text-[#103447]">
+          {t(lang, 'form.targetLabel')}
+        </label>
+        <select
+          id="req-target"
+          name="targetValue"
+          required
+          aria-invalid="false"
+          data-error="req-target-error"
+          class="w-full rounded-xl border-2 border-[#5e7a76] bg-white px-3.5 py-2.5 text-[1rem] text-[#103447]"
+        >
+          <option value="">{t(lang, 'form.targetPlaceholder')}</option>
+          {
+            activeDoctors.length > 0 && (
+              <optgroup label={t(lang, 'form.targetGroupDoctors')}>
+                {activeDoctors.map((doc) => (
+                  <option value={doc.value}>{doc.label}</option>
+                ))}
+              </optgroup>
+            )
+          }
+          {
+            activePackages.length > 0 && (
+              <optgroup label={t(lang, 'form.targetGroupPackages')}>
+                {activePackages.map((pkg) => (
+                  <option value={pkg.value}>{pkg.label}</option>
+                ))}
+              </optgroup>
+            )
+          }
+        </select>
+        <p
+          id="req-target-error"
+          hidden
+          class="notice-amber mt-1 text-[0.9375rem] font-semibold"
+        >
+          {t(lang, 'form.errorTarget')}
+        </p>
+      </div>
+
+      <!-- Field 2 of 4: Visitor/Patient Name -->
+      <div class="flex flex-col gap-1.5">
+        <label for="req-name" class="font-bold text-[#103447]">
+          {t(lang, 'form.nameLabel')}
+        </label>
+        <span id="req-name-hint" class="text-[0.875rem] text-[#355261]">
+          {t(lang, 'form.nameHint')}
+        </span>
+        <input
+          id="req-name"
+          name="name"
+          type="text"
+          required
+          minlength="2"
+          maxlength="120"
+          autocomplete="name"
+          aria-invalid="false"
+          aria-describedby="req-name-hint"
+          data-base-described="req-name-hint"
+          data-error="req-name-error"
+          class="w-full rounded-xl border-2 border-[#5e7a76] bg-white px-3.5 py-2.5 text-[1rem] text-[#103447]"
+        />
+        <p
+          id="req-name-error"
+          hidden
+          class="notice-amber mt-1 text-[0.9375rem] font-semibold"
+        >
+          {t(lang, 'form.errorName')}
+        </p>
+      </div>
+
+      <!-- Field 3 of 4: Sri Lanka Phone -->
+      <div class="flex flex-col gap-1.5">
+        <label for="req-phone" class="font-bold text-[#103447]">
+          {t(lang, 'form.phoneLabel')}
+        </label>
+        <span id="req-phone-hint" class="text-[0.875rem] text-[#355261]">
+          {t(lang, 'form.phoneHint')}
+        </span>
+        <input
+          id="req-phone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          required
+          maxlength="20"
+          autocomplete="tel"
+          aria-invalid="false"
+          aria-describedby="req-phone-hint"
+          data-base-described="req-phone-hint"
+          data-error="req-phone-error"
+          class="w-full rounded-xl border-2 border-[#5e7a76] bg-white px-3.5 py-2.5 text-[1rem] text-[#103447]"
+        />
+        <p
+          id="req-phone-error"
+          hidden
+          class="notice-amber mt-1 text-[0.9375rem] font-semibold"
+        >
+          {t(lang, 'form.errorPhone')}
+        </p>
+      </div>
+
+      <!-- Field 4 of 4: Preferred Date -->
+      <div class="flex flex-col gap-1.5">
+        <label for="req-date" class="font-bold text-[#103447]">
+          {t(lang, 'form.dateLabel')}
+        </label>
+        <span id="req-date-hint" class="text-[0.875rem] text-[#355261]">
+          {t(lang, 'form.dateHint')}
+        </span>
+        <input
+          id="req-date"
+          name="preferredDate"
+          type="date"
+          required
+          min={todayISO}
+          aria-invalid="false"
+          aria-describedby="req-date-hint"
+          data-base-described="req-date-hint"
+          data-error="req-date-error"
+          class="w-full rounded-xl border-2 border-[#5e7a76] bg-white px-3.5 py-2.5 text-[1rem] text-[#103447]"
+        />
+        <p
+          id="req-date-error"
+          hidden
+          class="notice-amber mt-1 text-[0.9375rem] font-semibold"
+        >
+          {t(lang, 'form.errorDate')}
+        </p>
+      </div>
+
+      <p class="rounded-lg bg-[#f4f7f6] px-4 py-3 text-[0.9375rem] text-[#355261]">
+        {t(lang, 'form.privacyInline')}
+      </p>
+
+      <button
+        id="req-submit"
+        type="submit"
+        disabled
+        class="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {t(lang, 'form.submitButton')}
+      </button>
+    </form>
+
+    <div
+      id="req-demo-outcome"
+      role="status"
+      tabindex="-1"
+      hidden
+      class="card-clinical space-y-4 border-2 border-[#b35900] bg-[#fff6e8] p-6 text-[#7a3e00]"
+    >
+      <p id="req-demo-banner" class="text-[1.1875rem] font-bold">
+        {t(lang, 'form.demoSuccess')}
+      </p>
+      <div class="rounded-xl border border-[#b35900]/40 bg-white p-4 text-[#103447]">
+        <h2 class="text-[1.0625rem] font-bold">{t(lang, 'form.receiptHeading')}</h2>
+        <dl class="mt-3 grid gap-2 text-[0.9375rem]">
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="font-semibold text-[#355261]">{t(lang, 'form.receiptService')}</dt>
+            <dd id="receipt-service" class="font-bold"></dd>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="font-semibold text-[#355261]">{t(lang, 'form.receiptDate')}</dt>
+            <dd id="receipt-date" class="font-bold"></dd>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="font-semibold text-[#355261]">{t(lang, 'form.receiptPhone')}</dt>
+            <dd id="receipt-phone" class="font-bold"></dd>
+          </div>
+        </dl>
+      </div>
+      <button id="req-reset-preview" type="button" class="btn-secondary">
+        {t(lang, 'form.resetAfterSuccess')}
+      </button>
+    </div>
+  </div>
+
+  <aside class="card-clinical space-y-4 p-6 min-[800px]:col-span-5">
+    <h2 class="text-[1.25rem]">{t(lang, 'appointment.expectationHeading')}</h2>
+    <ul class="list-disc space-y-3 pl-5 text-[0.9375rem] leading-relaxed text-[#355261]">
+      <li>{t(lang, 'appointment.expectation1')}</li>
+      <li>{t(lang, 'appointment.expectation2')}</li>
+      <li>{t(lang, 'appointment.expectation3')}</li>
+    </ul>
+    <div class="border-t border-[#c5d6d2] pt-3">
+      <a href={localePath(lang, 'privacy')} class="font-bold text-[#00665d] underline">
+        {t(lang, 'nav.privacy')}
+      </a>
+    </div>
+  </aside>
+</div>
+
+<script>
+  import { getColomboTodayISO } from '../lib/colomboTime';
+  import { submitMockRequest, type ApprovedTarget } from '../lib/mockRequest';
+
+  const form = document.getElementById('appointment-demo-form') as HTMLFormElement | null;
+  const targetField = document.getElementById('req-target') as HTMLSelectElement | null;
+  const nameField = document.getElementById('req-name') as HTMLInputElement | null;
+  const phoneField = document.getElementById('req-phone') as HTMLInputElement | null;
+  const dateField = document.getElementById('req-date') as HTMLInputElement | null;
+  const submitBtn = document.getElementById('req-submit') as HTMLButtonElement | null;
+  const selectedBanner = document.getElementById('selected-service-banner');
+  const selectedNameEl = document.getElementById('selected-service-name');
+  const outcomeCard = document.getElementById('req-demo-outcome');
+  const receiptService = document.getElementById('receipt-service');
+  const receiptDate = document.getElementById('receipt-date');
+  const receiptPhone = document.getElementById('receipt-phone');
+  const resetPreviewBtn = document.getElementById('req-reset-preview');
+
+  if (form && targetField && nameField && phoneField && dateField && submitBtn) {
+    const rawTargets: ApprovedTarget[] = JSON.parse(form.dataset.targets ?? '[]');
+    const messages: Record<string, string> = JSON.parse(form.dataset.messages ?? '{}');
+    const targetMap = new Map<string, ApprovedTarget>(rawTargets.map((item) => [item.value, item]));
+
+    // Ensure min date reflects live Colombo date in browser
+    const liveColomboToday = getColomboTodayISO();
+    dateField.min = liveColomboToday;
+
+    // Pre-select doctor or package from query string without persisting anything
+    const params = new URLSearchParams(window.location.search);
+    const qDoctor = params.get('doctor');
+    const qPackage = params.get('package');
+    const candidateValue = qDoctor
+      ? `doctor:${qDoctor}`
+      : qPackage
+        ? `package:${qPackage}`
+        : '';
+
+    const updateSelectedBanner = () => {
+      const chosen = targetMap.get(targetField.value);
+      if (selectedBanner && selectedNameEl) {
+        if (chosen) {
+          selectedNameEl.textContent = chosen.label;
+          selectedBanner.hidden = false;
+        } else {
+          selectedNameEl.textContent = '';
+          selectedBanner.hidden = true;
+        }
+      }
+    };
+
+    if (candidateValue && targetMap.has(candidateValue)) {
+      targetField.value = candidateValue;
+      updateSelectedBanner();
+    }
+
+    // Enable submit button once client JS attaches
+    submitBtn.disabled = false;
+    form.dataset.ready = 'true';
+
+    const setFieldError = (
+      control: HTMLInputElement | HTMLSelectElement,
+      errorMessage: string | null
+    ) => {
+      const errorId = control.dataset.error;
+      const errorEl = errorId ? document.getElementById(errorId) : null;
+      const baseDesc = control.dataset.baseDescribed ?? '';
+
+      if (errorMessage && errorEl && errorId) {
+        errorEl.textContent = errorMessage;
+        errorEl.hidden = false;
+        control.setAttribute('aria-invalid', 'true');
+        control.classList.add('border-[#b35900]', 'bg-[#fff6e8]');
+        const described = [baseDesc, errorId].filter(Boolean).join(' ');
+        control.setAttribute('aria-describedby', described);
+      } else {
+        if (errorEl) errorEl.hidden = true;
+        control.setAttribute('aria-invalid', 'false');
+        control.classList.remove('border-[#b35900]', 'bg-[#fff6e8]');
+        if (baseDesc) {
+          control.setAttribute('aria-describedby', baseDesc);
+        } else {
+          control.removeAttribute('aria-describedby');
+        }
+      }
+    };
+
+    const touched = new WeakSet<HTMLElement>();
+
+    const validateSingleField = (control: HTMLInputElement | HTMLSelectElement) => {
+      const outcome = submitMockRequest(
+        {
+          targetValue: targetField.value,
+          name: nameField.value,
+          phone: phoneField.value,
+          preferredDate: dateField.value,
+        },
+        targetMap,
+        getColomboTodayISO()
+      );
+      const errs = outcome.ok ? {} : outcome.errors;
+
+      if (control === targetField) {
+        setFieldError(targetField, errs.target ? messages.errorTarget : null);
+      } else if (control === nameField) {
+        setFieldError(nameField, errs.name ? messages.errorName : null);
+      } else if (control === phoneField) {
+        setFieldError(phoneField, errs.phone ? messages.errorPhone : null);
+      } else if (control === dateField) {
+        setFieldError(dateField, errs.preferredDate ? messages.errorDate : null);
+      }
+    };
+
+    for (const ctrl of [targetField, nameField, phoneField, dateField]) {
+      ctrl.addEventListener('blur', () => {
+        if (touched.has(ctrl)) {
+          validateSingleField(ctrl);
+        }
+      });
+      ctrl.addEventListener('input', () => {
+        touched.add(ctrl);
+        if (ctrl.getAttribute('aria-invalid') === 'true') {
+          validateSingleField(ctrl);
+        }
+      });
+      ctrl.addEventListener('change', () => {
+        touched.add(ctrl);
+        if (ctrl === targetField) updateSelectedBanner();
+        validateSingleField(ctrl);
+      });
+    }
+
+    let isPending = false;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (isPending) return;
+      isPending = true;
+      submitBtn.disabled = true;
+
+      try {
+        const outcome = submitMockRequest(
+          {
+            targetValue: targetField.value,
+            name: nameField.value,
+            phone: phoneField.value,
+            preferredDate: dateField.value,
+          },
+          targetMap,
+          getColomboTodayISO()
+        );
+
+        if (!outcome.ok) {
+          if (outcomeCard) outcomeCard.hidden = true;
+          const mapping: Array<[HTMLInputElement | HTMLSelectElement, string | undefined, string]> = [
+            [targetField, outcome.errors.target, messages.errorTarget],
+            [nameField, outcome.errors.name, messages.errorName],
+            [phoneField, outcome.errors.phone, messages.errorPhone],
+            [dateField, outcome.errors.preferredDate, messages.errorDate],
+          ];
+
+          let firstInvalid: (HTMLInputElement | HTMLSelectElement) | null = null;
+          for (const [ctrl, errKey, msg] of mapping) {
+            touched.add(ctrl);
+            setFieldError(ctrl, errKey ? msg : null);
+            if (errKey && !firstInvalid) firstInvalid = ctrl;
+          }
+
+          firstInvalid?.focus();
+          submitBtn.disabled = false;
+          isPending = false;
+          return;
+        }
+
+        // Validated strictly in memory — clear errors and display unconfirmed simulated receipt
+        for (const ctrl of [targetField, nameField, phoneField, dateField]) {
+          setFieldError(ctrl, null);
+        }
+
+        if (receiptService) receiptService.textContent = outcome.receipt.targetLabel;
+        if (receiptDate) receiptDate.textContent = outcome.receipt.preferredDate;
+        if (receiptPhone) receiptPhone.textContent = outcome.receipt.maskedPhone;
+
+        if (outcomeCard) {
+          outcomeCard.hidden = false;
+          outcomeCard.focus();
+        }
+      } finally {
+        isPending = false;
+        submitBtn.disabled = false;
+      }
+    });
+
+    resetPreviewBtn?.addEventListener('click', () => {
+      form.reset();
+      updateSelectedBanner();
+      for (const ctrl of [targetField, nameField, phoneField, dateField]) {
+        setFieldError(ctrl, null);
+      }
+      if (outcomeCard) outcomeCard.hidden = true;
+      targetField.focus();
+    });
+  }
+</script>

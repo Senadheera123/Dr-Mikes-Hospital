@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppointmentForm from '../../components/AppointmentForm.astro';
+import { LOCALES, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+
+<BaseLayout lang={lang} title={t(lang, 'appointment.pageTitle')} currentSlug="appointment">
+  <div class="mb-8 max-w-3xl space-y-3">
+    <h1 id="page-title" tabindex="-1">{t(lang, 'appointment.heading')}</h1>
+    <p class="text-[#355261]">{t(lang, 'appointment.lead')}</p>
+  </div>
+
+  <AppointmentForm lang={lang} />
+</BaseLayout>

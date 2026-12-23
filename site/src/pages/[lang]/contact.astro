@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ActionControl from '../../components/ActionControl.astro';
+import { hospital } from '../../lib/data';
+import { LOCALES, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+
+<BaseLayout lang={lang} title={t(lang, 'contact.pageTitle')} currentSlug="contact">
+  <div class="mb-8 max-w-3xl space-y-3">
+    <h1 id="page-title" tabindex="-1">{t(lang, 'contact.heading')}</h1>
+    <p class="text-[#355261]">{t(lang, 'contact.lead')}</p>
+  </div>
+
+  <div class="grid items-start gap-8 min-[800px]:grid-cols-12">
+    <div class="space-y-6 min-[800px]:col-span-7">
+      <!-- Street address placed BEFORE map per docs/PLAN.md & docs/DESIGN.md -->
+      <section id="directions" aria-labelledby="directions-heading" class="card-clinical space-y-4 p-6">
+        <h2 id="directions-heading" class="text-[1.375rem]">
+          {t(lang, 'contact.directionsHeading')}
+        </h2>
+        <p class="text-[1.1875rem] font-bold text-[#103447]">
+          {hospital.address.value}
+        </p>
+        <p class="notice-amber text-[0.9375rem] font-semibold leading-relaxed">
+          {t(lang, 'contact.entranceNote')}
+        </p>
+      </section>
+
+      <section id="phone" aria-labelledby="phone-heading" class="card-clinical space-y-4 p-6">
+        <h2 id="phone-heading" class="text-[1.375rem]">
+          {t(lang, 'contact.phoneHeading')}
+        </h2>
+        <div class="space-y-2">
+          <h3 class="text-[1.0625rem] font-bold">{t(lang, 'contact.mainLineTitle')}</h3>
+          <p class="text-[1.25rem] font-bold text-[#004d46]">
+            {hospital.mainPhone.value}
+          </p>
+          <ActionControl
+            field={hospital.mainPhone}
+            hrefPrefix="tel:"
+            verifiedLabel={hospital.mainPhone.value}
+            unavailableLabel={t(lang, 'status.unavailableAction')}
+          />
+        </div>
+        <div class="border-t border-[#c5d6d2] pt-4">
+          <p class="notice-amber text-[0.9375rem] font-medium leading-relaxed">
+            {t(lang, 'contact.secondaryLinesNote')}
+          </p>
+        </div>
+      </section>
+
+      <section id="email" aria-labelledby="email-heading" class="card-clinical space-y-3 p-6">
+        <h2 id="email-heading" class="text-[1.25rem]">{t(lang, 'contact.emailHeading')}</h2>
+        <p class="text-[#355261]">{t(lang, 'contact.emailPlaceholder')}</p>
+        <ActionControl
+          field={hospital.email}
+          hrefPrefix="mailto:"
+          verifiedLabel={hospital.email.value}
+          unavailableLabel={t(lang, 'status.unavailableAction')}
+        />
+      </section>
+    </div>
+
+    <aside class="card-clinical space-y-4 border-2 border-[#5e7a76] bg-[#f4f7f6] p-6 min-[800px]:col-span-5">
+      <h2 class="text-[1.375rem]">{t(lang, 'contact.mapHeading')}</h2>
+      <p class="leading-relaxed text-[#355261]">
+        {t(lang, 'contact.mapPlaceholder')}
+      </p>
+      <ActionControl
+        field={hospital.pin}
+        verifiedLabel={t(lang, 'home.quickDirections')}
+        unavailableLabel={t(lang, 'contact.mapDisabledButton')}
+      />
+    </aside>
+  </div>
+</BaseLayout>

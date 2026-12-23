@@ -224,7 +224,8 @@
   text-align: center;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover,
+.btn-secondary[aria-pressed="true"] {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
   color: #ffffff;
@@ -252,21 +253,70 @@
 }
 
 #mobile-site-nav:is(:popover-open, .\:popover-open) {
-  display: grid;
-  gap: 0.5rem;
+  display: block;
   position: fixed;
   inset: auto 0.75rem auto 0.75rem;
-  inset-block-start: 9.5rem;
+  inset-block-start: 4.5rem;
   width: auto;
   max-width: calc(100dvw - 1.5rem);
-  max-height: calc(100dvh - 10.5rem);
+  max-height: calc(100dvh - 5.5rem);
   overflow-y: auto;
   margin: 0;
-  padding: 1rem;
+  padding: 1.125rem;
   border: 2px solid var(--color-ink);
-  border-radius: 0.875rem;
+  border-radius: 1rem;
   background-color: #ffffff;
-  box-shadow: 0 16px 36px rgba(16, 52, 71, 0.22);
+  box-shadow: 0 20px 44px rgba(16, 52, 71, 0.25);
+}
+
+/* Native details/summary accordion marker positioned directly beside label */
+details.faq-item {
+  border: 1px solid var(--color-border-control);
+  border-radius: 0.875rem;
+  background-color: var(--color-canvas);
+}
+
+details.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+details.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item > summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-primary);
+  background-color: var(--color-surface-teal);
+  color: var(--color-primary-strong);
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+details.faq-item[open] > summary::before {
+  content: "−";
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+details.faq-item > .faq-body {
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 1rem 1.25rem 1.25rem;
+  color: var(--color-ink-muted);
 }
 
 #mobile-site-nav::backdrop {
