@@ -7,18 +7,18 @@
     "reviewBy": "before-launch"
   },
   "address": {
-    "value": "No. 416, Nawinna, Maharagama, Sri Lanka",
-    "status": "draft",
+    "value": "QX9C+5XM, Ambalangoda-Palagama Rd, Piliyandala",
+    "status": "verified",
     "evidenceRef": "FACT-01",
-    "verifiedAt": null,
-    "reviewBy": "before-launch"
+    "verifiedAt": "2026-12-23",
+    "reviewBy": "2027-06-23"
   },
   "pin": {
-    "value": "[PLACEHOLDER]",
-    "status": "missing",
+    "value": "https://maps.app.goo.gl/49PbNKd7MVAAKrbg8",
+    "status": "verified",
     "evidenceRef": "FACT-02",
-    "verifiedAt": null,
-    "reviewBy": "before-launch"
+    "verifiedAt": "2026-12-23",
+    "reviewBy": "2027-06-23"
   },
   "email": {
     "value": "[PLACEHOLDER]",

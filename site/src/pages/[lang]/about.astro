@@ -40,7 +40,8 @@ const { lang } = Astro.params as { lang: Locale };
         <div>
           <dt class="font-bold">{t(lang, 'home.addressLabel')}</dt>
           <dd class="mt-0.5 text-[#355261]">
-            {hospital.address.value} ({t(lang, 'status.draftTag')})
+            {hospital.address.value}
+            {hospital.address.status !== 'verified' && ` (${t(lang, 'status.draftTag')})`}
           </dd>
         </div>
         <div>

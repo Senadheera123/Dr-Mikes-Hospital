@@ -1,0 +1,45 @@
+---
+import { hospital } from '../lib/data';
+import { localePath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const pinVerified =
+  hospital.pin.status === 'verified' && !hospital.pin.value.includes('[PLACEHOLDER]');
+const href = pinVerified ? hospital.pin.value : `${localePath(lang, 'contact')}#directions`;
+---
+
+<a
+  href={href}
+  target={pinVerified ? '_blank' : undefined}
+  rel={pinVerified ? 'noopener noreferrer' : undefined}
+  class="location-fab touch-target group no-underline"
+>
+  <span class="location-fab-orb" aria-hidden="true">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  </span>
+  <span class="flex min-w-0 flex-col leading-tight">
+    <span class="truncate text-[0.9375rem] font-bold text-[#103447] group-hover:text-white">
+      {t(lang, 'location.shortAddress')}
+    </span>
+    <span class="mt-0.5 inline-flex items-center gap-1 text-[0.875rem] font-bold text-[#004d46] group-hover:text-[#e7f5f2]">
+      <span>{t(lang, 'location.openMaps')}</span>
+      {pinVerified && <span aria-hidden="true">↗</span>}
+    </span>
+  </span>
+</a>

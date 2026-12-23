@@ -13,16 +13,19 @@ const isVerified = field.status === 'verified' && !field.value.includes('[PLACEH
 const cleanTarget =
   hrefPrefix === 'tel:' ? field.value.replace(/[\s-]+/g, '') : field.value;
 const href = `${hrefPrefix}${cleanTarget}`;
+const isExternalWeb = hrefPrefix === '' && /^https?:\/\//i.test(href);
 ---
 
 {
   isVerified ? (
     <a
       href={href}
-      rel={hrefPrefix === '' ? 'noopener noreferrer' : undefined}
+      target={isExternalWeb ? '_blank' : undefined}
+      rel={isExternalWeb ? 'noopener noreferrer' : undefined}
       class="btn-primary"
     >
       {verifiedLabel}
+      {isExternalWeb && <span aria-hidden="true">↗</span>}
     </a>
   ) : (
     <span

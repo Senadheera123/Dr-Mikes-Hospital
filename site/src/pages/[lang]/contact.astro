@@ -62,11 +62,15 @@ const { lang } = Astro.params as { lang: Locale };
     <aside class="card-clinical space-y-4 border-2 border-[#5e7a76] bg-[#f4f7f6] p-6 min-[800px]:col-span-5">
       <h2 class="text-[1.375rem]">{t(lang, 'contact.mapHeading')}</h2>
       <p class="leading-relaxed text-[#355261]">
-        {t(lang, 'contact.mapPlaceholder')}
+        {
+          hospital.pin.status === 'verified'
+            ? t(lang, 'contact.mapVerifiedNote')
+            : t(lang, 'contact.mapPlaceholder')
+        }
       </p>
       <ActionControl
         field={hospital.pin}
-        verifiedLabel={t(lang, 'home.quickDirections')}
+        verifiedLabel={t(lang, 'footer.openMap')}
         unavailableLabel={t(lang, 'contact.mapDisabledButton')}
       />
     </aside>

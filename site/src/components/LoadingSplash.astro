@@ -1,0 +1,23 @@
+---
+import MonogramLogo from './MonogramLogo.astro';
+import { t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="dm-splash-overlay" aria-hidden="true" data-splash-screen>
+  <div class="dm-splash-card liquid-glass-panel">
+    <div class="dm-splash-halo">
+      <MonogramLogo size={84} animated={true} instanceId="splash" />
+    </div>
+    <p class="dm-splash-title">{t(lang, 'site.name')}</p>
+    <p class="dm-splash-sub">{t(lang, 'splash.subtitle')}</p>
+    <div class="dm-splash-bar">
+      <span class="dm-splash-bar-fill"></span>
+    </div>
+  </div>
+</div>
