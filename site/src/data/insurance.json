@@ -1,0 +1,11 @@
+[
+  {
+    "id": "insurance-local",
+    "category": "insurance",
+    "titleKey": "visit.insurance.title",
+    "bodyKey": "visit.insurance.body",
+    "status": "missing",
+    "evidenceRef": "FACT-09",
+    "reviewBy": "before-launch"
+  }
+]

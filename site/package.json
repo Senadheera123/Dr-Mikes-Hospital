@@ -1,0 +1,25 @@
+{
+  "name": "nawinna-medicare-demo",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private static demo website for Nawinna Medicare Hospitals (not the official live website)",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build:fixtures": "ASTRO_TELEMETRY_DISABLED=1 NAWINNA_FIXTURES=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.0"
+  }
+}

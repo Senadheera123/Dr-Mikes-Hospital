@@ -1,0 +1,29 @@
+---
+import type { ServiceOrClinic } from '../lib/schema';
+import { localePath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+  clinic: ServiceOrClinic;
+}
+
+const { lang, clinic } = Astro.props;
+---
+
+<article id={`clinic-${clinic.id}`} class="card-clinical flex h-full flex-col justify-between gap-4">
+  <div class="space-y-2">
+    <h3 class="m-0">{t(lang, clinic.titleKey)}</h3>
+    <p class="m-0 text-[#355261]">{t(lang, clinic.summaryKey)}</p>
+    <p class="m-0 text-[0.9375rem] font-medium text-[#7a3e00]">
+      {t(lang, clinic.hoursKey)}
+    </p>
+  </div>
+  <div>
+    <a
+      href={`${localePath(lang, 'doctors')}?specialty=${encodeURIComponent(clinic.id)}`}
+      class="btn-secondary w-full"
+    >
+      {t(lang, 'home.browseDoctorsInClinic')}
+    </a>
+  </div>
+</article>

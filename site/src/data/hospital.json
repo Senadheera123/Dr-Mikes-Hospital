@@ -1,0 +1,51 @@
+{
+  "name": {
+    "value": "Nawinna Medicare Hospitals",
+    "status": "draft",
+    "evidenceRef": "FACT-01",
+    "verifiedAt": null,
+    "reviewBy": "before-launch"
+  },
+  "address": {
+    "value": "No. 416, Nawinna, Maharagama, Sri Lanka",
+    "status": "draft",
+    "evidenceRef": "FACT-01",
+    "verifiedAt": null,
+    "reviewBy": "before-launch"
+  },
+  "mainPhone": {
+    "value": "+94 11 436 7636",
+    "status": "disputed",
+    "evidenceRef": "FACT-03",
+    "verifiedAt": null,
+    "reviewBy": "before-launch"
+  },
+  "emergencyPhone": {
+    "value": "+94 11 436 7636",
+    "status": "disputed",
+    "evidenceRef": "FACT-04",
+    "verifiedAt": null,
+    "reviewBy": "before-launch"
+  },
+  "pin": {
+    "value": "[PLACEHOLDER]",
+    "status": "missing",
+    "evidenceRef": "FACT-02",
+    "verifiedAt": null,
+    "reviewBy": "before-launch"
+  },
+  "email": {
+    "value": "[PLACEHOLDER]",
+    "status": "missing",
+    "evidenceRef": "FACT-10",
+    "verifiedAt": null,
+    "reviewBy": "before-launch"
+  },
+  "gateway": {
+    "value": "[PLACEHOLDER]",
+    "status": "missing",
+    "evidenceRef": "FACT-11",
+    "verifiedAt": null,
+    "reviewBy": "before-launch"
+  }
+}

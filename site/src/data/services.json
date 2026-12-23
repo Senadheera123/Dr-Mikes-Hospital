@@ -1,0 +1,62 @@
+[
+  {
+    "id": "opd",
+    "titleKey": "service.opd.title",
+    "summaryKey": "service.opd.summary",
+    "hoursKey": "service.opd.hours",
+    "relatedIds": ["medicine", "paediatrics"],
+    "status": "draft",
+    "evidenceRef": "FACT-05",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "etu",
+    "titleKey": "service.etu.title",
+    "summaryKey": "service.etu.summary",
+    "hoursKey": "service.etu.hours",
+    "relatedIds": ["opd", "laboratory"],
+    "status": "draft",
+    "evidenceRef": "FACT-05",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "laboratory",
+    "titleKey": "service.laboratory.title",
+    "summaryKey": "service.laboratory.summary",
+    "hoursKey": "service.laboratory.hours",
+    "relatedIds": ["opd"],
+    "status": "draft",
+    "evidenceRef": "FACT-05",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "pharmacy",
+    "titleKey": "service.pharmacy.title",
+    "summaryKey": "service.pharmacy.summary",
+    "hoursKey": "service.pharmacy.hours",
+    "relatedIds": ["opd"],
+    "status": "draft",
+    "evidenceRef": "FACT-05",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "dental",
+    "titleKey": "service.dental.title",
+    "summaryKey": "service.dental.summary",
+    "hoursKey": "service.dental.hours",
+    "relatedIds": ["dental"],
+    "status": "draft",
+    "evidenceRef": "FACT-05",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "endoscopy",
+    "titleKey": "service.endoscopy.title",
+    "summaryKey": "service.endoscopy.summary",
+    "hoursKey": "service.endoscopy.hours",
+    "relatedIds": ["medicine", "surgery"],
+    "status": "draft",
+    "evidenceRef": "FACT-05",
+    "reviewBy": "before-launch"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "rooms",
+    "category": "rooms",
+    "titleKey": "visit.rooms.title",
+    "bodyKey": "visit.rooms.body",
+    "status": "missing",
+    "evidenceRef": "FACT-09",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "facilities",
+    "category": "facilities",
+    "titleKey": "visit.facilities.title",
+    "bodyKey": "visit.facilities.body",
+    "status": "missing",
+    "evidenceRef": "FACT-09",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "food",
+    "category": "food",
+    "titleKey": "visit.food.title",
+    "bodyKey": "visit.food.body",
+    "status": "missing",
+    "evidenceRef": "FACT-09",
+    "reviewBy": "before-launch"
+  }
+]

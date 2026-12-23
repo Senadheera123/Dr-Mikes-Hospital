@@ -1,0 +1,47 @@
+[
+  {
+    "id": "faq-emergency",
+    "category": "emergency",
+    "titleKey": "faq.emergency.q",
+    "bodyKey": "faq.emergency.a",
+    "status": "draft",
+    "evidenceRef": "FACT-04",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "faq-channelling",
+    "category": "channelling",
+    "titleKey": "faq.channelling.q",
+    "bodyKey": "faq.channelling.a",
+    "status": "draft",
+    "evidenceRef": "FACT-07",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "faq-packages",
+    "category": "packages",
+    "titleKey": "faq.packages.q",
+    "bodyKey": "faq.packages.a",
+    "status": "draft",
+    "evidenceRef": "FACT-08",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "faq-payment",
+    "category": "billing",
+    "titleKey": "faq.payment.q",
+    "bodyKey": "faq.payment.a",
+    "status": "draft",
+    "evidenceRef": "FACT-11",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "faq-demo",
+    "category": "privacy",
+    "titleKey": "faq.demo.q",
+    "bodyKey": "faq.demo.a",
+    "status": "draft",
+    "evidenceRef": "FACT-12",
+    "reviewBy": "before-launch"
+  }
+]

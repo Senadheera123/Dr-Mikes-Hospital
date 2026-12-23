@@ -1,0 +1,48 @@
+---
+import { localePath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+
+const actions = [
+  {
+    href: localePath(lang, 'doctors'),
+    title: t(lang, 'home.quickChannel'),
+    desc: t(lang, 'home.quickChannelDesc'),
+  },
+  {
+    href: localePath(lang, 'packages'),
+    title: t(lang, 'home.quickPackages'),
+    desc: t(lang, 'home.quickPackagesDesc'),
+  },
+  {
+    href: `${localePath(lang, 'contact')}#phone`,
+    title: t(lang, 'home.quickCall'),
+    desc: t(lang, 'home.quickCallDesc'),
+  },
+  {
+    href: `${localePath(lang, 'contact')}#directions`,
+    title: t(lang, 'home.quickDirections'),
+    desc: t(lang, 'home.quickDirectionsDesc'),
+  },
+];
+---
+
+<ul role="list" class="m-0 grid gap-3 p-0 list-none min-[345px]:grid-cols-2">
+  {
+    actions.map((action) => (
+      <li>
+        <a
+          href={action.href}
+          class="flex h-full min-h-[76px] flex-col justify-between rounded-xl border-2 border-[#00665d] bg-[#e7f5f2] p-4 text-left text-[#103447] no-underline transition-colors hover:bg-[#00665d] hover:text-white"
+        >
+          <span class="text-[1.125rem] font-bold leading-snug">{action.title}</span>
+          <span class="mt-1.5 text-[0.9375rem] leading-snug opacity-95">{action.desc}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

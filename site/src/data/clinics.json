@@ -1,0 +1,62 @@
+[
+  {
+    "id": "obgyn",
+    "titleKey": "clinic.obgyn.title",
+    "summaryKey": "clinic.obgyn.summary",
+    "hoursKey": "hours.clinicSessionsNote",
+    "relatedIds": ["opd", "laboratory"],
+    "status": "draft",
+    "evidenceRef": "FACT-06",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "paediatrics",
+    "titleKey": "clinic.paediatrics.title",
+    "summaryKey": "clinic.paediatrics.summary",
+    "hoursKey": "hours.clinicSessionsNote",
+    "relatedIds": ["opd"],
+    "status": "draft",
+    "evidenceRef": "FACT-06",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "cardiology",
+    "titleKey": "clinic.cardiology.title",
+    "summaryKey": "clinic.cardiology.summary",
+    "hoursKey": "hours.clinicSessionsNote",
+    "relatedIds": ["laboratory"],
+    "status": "draft",
+    "evidenceRef": "FACT-06",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "medicine",
+    "titleKey": "clinic.medicine.title",
+    "summaryKey": "clinic.medicine.summary",
+    "hoursKey": "hours.clinicSessionsNote",
+    "relatedIds": ["opd", "laboratory", "endoscopy"],
+    "status": "draft",
+    "evidenceRef": "FACT-06",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "surgery",
+    "titleKey": "clinic.surgery.title",
+    "summaryKey": "clinic.surgery.summary",
+    "hoursKey": "hours.clinicSessionsNote",
+    "relatedIds": ["endoscopy"],
+    "status": "draft",
+    "evidenceRef": "FACT-06",
+    "reviewBy": "before-launch"
+  },
+  {
+    "id": "dental",
+    "titleKey": "clinic.dental.title",
+    "summaryKey": "clinic.dental.summary",
+    "hoursKey": "hours.clinicSessionsNote",
+    "relatedIds": ["dental"],
+    "status": "draft",
+    "evidenceRef": "FACT-06",
+    "reviewBy": "before-launch"
+  }
+]

@@ -1,0 +1,21 @@
+---
+import type { ServiceOrClinic } from '../lib/schema';
+import { t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+  service: ServiceOrClinic;
+}
+
+const { lang, service } = Astro.props;
+---
+
+<article id={`service-${service.id}`} class="card-clinical flex h-full flex-col justify-between gap-3">
+  <div class="space-y-2">
+    <h3 class="m-0">{t(lang, service.titleKey)}</h3>
+    <p class="m-0 text-[#355261]">{t(lang, service.summaryKey)}</p>
+  </div>
+  <p class="notice-amber m-0 text-[0.9375rem] font-semibold">
+    {t(lang, service.hoursKey)}
+  </p>
+</article>

@@ -1,0 +1,67 @@
+---
+import { hospital } from '../lib/data';
+import { localePath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+
+const footerLinks: Array<{ slug: string; labelKey: string }> = [
+  { slug: '', labelKey: 'nav.home' },
+  { slug: 'doctors', labelKey: 'nav.doctors' },
+  { slug: 'appointment', labelKey: 'nav.appointment' },
+  { slug: 'packages', labelKey: 'nav.packages' },
+  { slug: 'services', labelKey: 'nav.services' },
+  { slug: 'clinics', labelKey: 'nav.clinics' },
+  { slug: 'visit', labelKey: 'nav.visit' },
+  { slug: 'about', labelKey: 'nav.about' },
+  { slug: 'faq', labelKey: 'nav.faq' },
+  { slug: 'contact', labelKey: 'nav.contact' },
+  { slug: 'privacy', labelKey: 'nav.privacy' },
+];
+---
+
+<footer class="mt-12 border-t border-[#5e7a76] bg-[#f4f7f6] text-[#103447]">
+  <div class="site-container py-8">
+    <div class="grid gap-8 min-[800px]:grid-cols-2">
+      <div class="space-y-3">
+        <p class="m-0 text-lg font-bold">{t(lang, 'site.name')}</p>
+        <p class="m-0 text-[1rem] text-[#355261]">
+          <strong>{t(lang, 'home.addressLabel')}:</strong> {hospital.address.value}
+          <span class="ml-1 inline-block rounded bg-[#fff6e8] px-2 py-0.5 text-[0.875rem] font-semibold text-[#7a3e00]">
+            {t(lang, 'status.draftTag')}
+          </span>
+        </p>
+        <p class="m-0 text-[1rem] text-[#355261]">
+          <strong>{t(lang, 'home.phoneLabel')}:</strong> {hospital.mainPhone.value}
+          <span class="ml-1 inline-block rounded bg-[#fff6e8] px-2 py-0.5 text-[0.875rem] font-semibold text-[#7a3e00]">
+            {t(lang, 'status.unavailableAction')}
+          </span>
+        </p>
+        <p class="m-0 text-[0.9375rem] text-[#355261]">
+          {t(lang, 'footer.demoDisclaimer')}
+        </p>
+      </div>
+
+      <nav aria-label={t(lang, 'a11y.footerNav')}>
+        <p class="m-0 mb-3 text-[1rem] font-bold">{t(lang, 'footer.quickLinksHeading')}</p>
+        <ul class="m-0 flex flex-wrap gap-2 p-0 list-none">
+          {
+            footerLinks.map((item) => (
+              <li>
+                <a
+                  href={localePath(lang, item.slug)}
+                  class="touch-target inline-flex items-center rounded-lg border border-[#5e7a76] bg-white px-3 py-2 text-[0.9375rem] font-semibold text-[#103447] underline-offset-2 hover:bg-[#e7f5f2]"
+                >
+                  {t(lang, item.labelKey)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

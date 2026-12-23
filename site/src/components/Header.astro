@@ -1,0 +1,145 @@
+---
+import { LOCALES, LOCALE_META, localePath, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: Locale;
+  currentSlug?: string;
+}
+
+const { lang, currentSlug = '' } = Astro.props;
+
+const navItems: Array<{ slug: string; labelKey: string }> = [
+  { slug: '', labelKey: 'nav.home' },
+  { slug: 'doctors', labelKey: 'nav.doctors' },
+  { slug: 'packages', labelKey: 'nav.packages' },
+  { slug: 'services', labelKey: 'nav.services' },
+  { slug: 'clinics', labelKey: 'nav.clinics' },
+  { slug: 'visit', labelKey: 'nav.visit' },
+  { slug: 'contact', labelKey: 'nav.contact' },
+];
+---
+
+<header class="border-b border-[#c5d6d2] bg-white">
+  <div class="site-container py-3.5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a
+        href={localePath(lang, '')}
+        class="touch-target inline-flex flex-col justify-center text-left text-[#103447] no-underline hover:underline"
+      >
+        <span class="text-lg font-bold leading-tight min-[800px]:text-xl">
+          {t(lang, 'site.name')}
+        </span>
+        <span class="text-[0.875rem] font-semibold text-[#004d46] min-[800px]:text-[0.9375rem]">
+          {t(lang, 'site.locationTag')}
+        </span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <nav aria-label={t(lang, 'a11y.languageNav')}>
+          <ul class="flex flex-wrap items-center gap-1.5 list-none">
+            {
+              LOCALES.map((targetLocale) => {
+                const isActive = targetLocale === lang;
+                const meta = LOCALE_META[targetLocale];
+                return (
+                  <li>
+                    <a
+                      href={localePath(targetLocale, currentSlug)}
+                      lang={targetLocale}
+                      aria-current={isActive ? 'true' : undefined}
+                      class:list={[
+                        'touch-target inline-flex items-center justify-center rounded-lg px-3 py-2 text-[0.9375rem] no-underline',
+                        isActive
+                          ? 'border-2 border-[#103447] bg-[#103447] font-bold text-white underline underline-offset-4'
+                          : 'border border-[#5e7a76] bg-[#f4f7f6] font-semibold text-[#103447] hover:bg-[#e7f5f2]',
+                      ]}
+                    >
+                      {meta.nativeLabel}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+
+        <nav aria-label={t(lang, 'a11y.primaryNav')} class="min-[800px]:hidden">
+          <button
+            type="button"
+            popovertarget="mobile-site-nav"
+            popovertargetaction="toggle"
+            aria-controls="mobile-site-nav"
+            class="touch-target inline-flex items-center gap-2 rounded-lg border-2 border-[#00665d] bg-[#e7f5f2] px-3.5 py-2 text-[0.9375rem] font-bold text-[#004d46] hover:bg-[#00665d] hover:text-white"
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <span>{t(lang, 'nav.menuButton')}</span>
+          </button>
+
+          <ul id="mobile-site-nav" popover="auto" class="list-none">
+            {
+              navItems.map((item) => {
+                const isCurrent = item.slug === currentSlug;
+                return (
+                  <li>
+                    <a
+                      href={localePath(lang, item.slug)}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      class:list={[
+                        'touch-target flex w-full items-center rounded-lg px-3.5 py-2.5 text-[1rem] no-underline',
+                        isCurrent
+                          ? 'border-2 border-[#00665d] bg-[#e7f5f2] font-bold text-[#004d46] underline decoration-2 underline-offset-4'
+                          : 'border border-[#c5d6d2] bg-white font-semibold text-[#103447] hover:bg-[#f4f7f6]',
+                      ]}
+                    >
+                      {t(lang, item.labelKey)}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <nav
+      aria-label={t(lang, 'a11y.primaryNav')}
+      class="mt-3 hidden border-t border-[#c5d6d2] pt-3 min-[800px]:block"
+    >
+      <ul class="flex flex-wrap items-center gap-2 list-none">
+        {
+          navItems.map((item) => {
+            const isCurrent = item.slug === currentSlug;
+            return (
+              <li>
+                <a
+                  href={localePath(lang, item.slug)}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class:list={[
+                    'touch-target inline-flex items-center rounded-lg px-3 py-2 text-[1rem] no-underline',
+                    isCurrent
+                      ? 'border-2 border-[#00665d] bg-[#e7f5f2] font-bold text-[#004d46] underline decoration-2 underline-offset-4'
+                      : 'border border-transparent font-semibold text-[#103447] hover:border-[#5e7a76] hover:bg-[#f4f7f6]',
+                  ]}
+                >
+                  {t(lang, item.labelKey)}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

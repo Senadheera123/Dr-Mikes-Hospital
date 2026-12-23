@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+site/node_modules/
+site/dist/
+site/dist-fixtures/
+site/.astro/
+site/test-results/
+site/playwright-report/
